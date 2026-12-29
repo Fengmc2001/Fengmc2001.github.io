@@ -9,6 +9,8 @@ tags: ["biostatistics", "survival-analysis", "kaplan-meier", "censoring", "log-r
 
 データ処理、統計解析、報告書の執筆はいずれも筆者が単独で行った。
 
+**English.** The five-person example has one event and one censored observation at month four. Four people are still at risk just before that time. The estimated survival probability falls to 0.75. The [R example](https://github.com/Fengmc2001/portfolio-projects/tree/main/kaplan-meier-survival-estimation) compares censoring strategies on simulated data.
+
 ## 背景：生存時間データと打ち切りの問題
 
 臨床研究では「死亡までの期間」「再発までの時間」「入院期間」といった、イベント発生までの時間を評価することが多い。こうした生存時間データ（time-to-event data）の最大の特徴は、すべての被験者が観察期間内にイベントを経験するとは限らない点にある。観察終了時点でまだ生存している、あるいは転居などで追跡不能になったケースは「打ち切り（censoring）」として扱われる。特に、イベントが観察終了時刻より「右側」で起こるケースを右打ち切り（right censoring）と呼ぶ。
@@ -169,4 +171,4 @@ Target Trial Emulation の枠組みでは、観察データで模倣的 RCT を�
   </a>
 </div>
 
-[報告書（レポート）原本](/biostatistics/kaplan-meier-report.pdf)
+[演習レポートの公開版 / Report in Japanese](/biostatistics/kaplan-meier-report.pdf)

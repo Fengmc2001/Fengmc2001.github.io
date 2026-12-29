@@ -19,7 +19,7 @@ export const workSectionTitles: Record<Locale, Record<WorkSection, string>> = {
   },
   ja: {
     research: "研究・開発",
-    writing: "文章作成とノート",
+    writing: "学習ノート",
   },
   zh: {
     research: "研究与开发",

@@ -7,6 +7,10 @@ badge: "CV / Dynamics"
 tags: ["synchronization", "computer-vision", "time-series-analysis", "opencv", "python"]
 ---
 
+[合成映像でテンポを測る / Reproduce the tempo estimate](https://github.com/Fengmc2001/portfolio-projects/tree/main/metronome-synchronization-analysis)
+
+**English.** Our group recorded two metronomes on a moving platform. I used color segmentation and tracked the marker angles frame by frame. The public example generates its own video input, so you can check the tempo estimate independently of the original recordings.
+
 ## 身近な同期現象
 
 同期現象は、実験室だけで見られる特別な現象ではない。ばらばらに始まった拍手が、しばらくすると自然に同じテンポへ近づくことがある。夜に鳴く蛙の声が周囲のリズムに引き込まれるように聞こえることもあり、ホタルの発光、歩行者の足取り、機械や電気回路の振動にも似た現象が現れる。

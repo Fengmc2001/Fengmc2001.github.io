@@ -5,7 +5,7 @@ title:
   zh: "日英双语面试练习"
 description:
   en: "Try 18 prompts and their follow-ups. The browser keeps your recording in memory and discards it when you move on."
-  ja: "大学院とエンジニア採用の面接を想定した 18 問。追問に答え、ブラウザ内で自分の声を聞き直せます。録音は問題を替えると消えます。"
+  ja: "「あなたの研究を専門外の人に説明してください」。1分で答えた後は、もう一歩踏み込んだ質問で練習できます。大学院と技術面接向けの全18問です。"
   zh: "18 组研究与技术面试题，附追问、虚构示例和本地录音功能。切换题目后清除录音。"
 section: research
 badge: JavaScript

@@ -11,7 +11,7 @@ tags: ["biostatistics", "survival-analysis", "causal-inference", "overlap-weight
 
 [日本語](/ja/blog/rotterdam-chemo-rfs) · [中文](/zh/blog/rotterdam-chemo-rfs-zh) · [English](/blog/rotterdam-chemo-rfs-en)
 
-**[GitHub · Code / コード / 代码](https://github.com/Fengmc2001/rotterdam-chemo-rfs)**
+**[2つの集団で5年無再発生存率を比べる](https://fengmc2001.github.io/rotterdam-chemo-rfs/)**　·　**[GitHub · Code / コード / 代码](https://github.com/Fengmc2001/rotterdam-chemo-rfs)**
 
 著者：Ziyin Wu（WU ZIYIN）。2026年8月18日の最終発表と付属のRコードに基づきます。本資料は学習を目的とした個人の解答であり、公式解答、査読済み研究、医療上の助言ではありません。公開用ドキュメントの構成整理と翻訳にはAIの支援を利用しました。発表用コードは別途保存しています。
 

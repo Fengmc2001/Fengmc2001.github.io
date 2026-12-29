@@ -18,39 +18,15 @@ const pagePath = normalizedPath === "/ja" || normalizedPath === "/zh"
   ? "/"
   : normalizedPath.replace(/^\/(ja|zh)/, "") || "/";
 
-const cleanPath = pagePath.startsWith("/") ? pagePath : `/${pagePath}`;
-const isBiostatPortfolio = cleanPath === "/biostatistics-portfolio";
-
+// GitHub Pages uses one 404 document for every locale.
+const cleanPath = pagePath === "/404" || pagePath === "/404.html" ? "/" : pagePath;
 const homeHref = currentLocale === "en" ? "/" : `/${currentLocale}/`;
-const languageLinks = locales
-  .map((locale) => {
-    let href;
-    let onClickStr = undefined;
-    let isCurrent = locale.code === currentLocale;
+const languageLinks = locales.map((locale) => ({
+  ...locale,
+  isCurrent: locale.code === currentLocale,
+  href: locale.code === "en" ? cleanPath : `/${locale.code}${cleanPath === "/" ? "/" : cleanPath}`,
+}));
 
-    if (isBiostatPortfolio) {
-      isCurrent = locale.code === "ja";
-      href = "#";
-      if (locale.code !== "ja") {
-        onClickStr = "alert('このページは日本語のみ対応しています。'); return false;";
-      } else {
-        onClickStr = "event.preventDefault();";
-      }
-    } else {
-      if (locale.code === "en") {
-        href = cleanPath;
-      } else {
-        href = `/${locale.code}${cleanPath === "/" ? "/" : cleanPath}`;
-      }
-    }
-
-    return {
-      ...locale,
-      isCurrent,
-      href,
-      onClickStr,
-    };
-  });
 ---
 
 <div
@@ -71,7 +47,7 @@ const languageLinks = locales
       <div class="flex items-center gap-1">
         {
           languageLinks.map((link) => (
-            <a class:list={["btn btn-xs sm:btn-sm whitespace-nowrap", link.isCurrent ? "btn-active" : "btn-ghost"]} href={link.href} onclick={link.onClickStr}>
+            <a class:list={["btn btn-xs sm:btn-sm whitespace-nowrap", link.isCurrent ? "btn-active" : "btn-ghost"]} href={link.href} hreflang={link.code}>
               {link.label}
             </a>
           ))
@@ -85,7 +61,7 @@ const languageLinks = locales
   <div class="flex items-center gap-1 rounded-lg bg-base-100/80 p-1 backdrop-blur">
     {
       languageLinks.map((link) => (
-        <a class:list={["btn btn-sm whitespace-nowrap", link.isCurrent ? "btn-active" : "btn-ghost"]} href={link.href} onclick={link.onClickStr}>
+        <a class:list={["btn btn-sm whitespace-nowrap", link.isCurrent ? "btn-active" : "btn-ghost"]} href={link.href} hreflang={link.code}>
           {link.label}
         </a>
       ))

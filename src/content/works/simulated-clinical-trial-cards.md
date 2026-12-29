@@ -1,12 +1,13 @@
 ---
 title:
-  en: "Simulated RCT: Design & Statistical Evaluation"
-  ja: "模擬臨床試験のデザインと統計的評価"
+  en: "Matching two visits in a simulated trial"
+  ja: "模擬試験で2回の測定をどう対応させるか"
   zh: "模拟临床试验的设计与统计评估"
 description:
-  en: "Full-cycle simulated RCT with 6 patient-cards: baseline balance check, t-test for treatment effect, and power-analysis-based sample size design (n=86)."
-  ja: "6 枚のカードを用いた模擬 RCT の全工程：ベースラインバランス評価、t 検定による治療効果の検証、検出力分析に基づくサンプルサイズ設計（n=86）と大規模シミュレーションによる再検証。"
-  zh: "使用6张卡片进行的模拟RCT全过程：基线均衡性评估、t检验验证治疗效果、基于检验效能分析的样本量设计（n=86）。"
+  en: "In a simulated trial, I paired the records by group and ID. All 86 baseline records had a match. I counted 114 additional follow-up records separately."
+  ja: "模擬試験の開始時86件、追跡時200件を群と ID で照合しました。予備演習10件での比較と、検出力に基づく必要数の計算も紹介しています。"
+  zh: "用组别和编号配对 86 条基线记录与 200 条随访记录。另用 10 条预备数据比较组间差异，并在独立假设下计算样本量。"
+
 section: "research"
 badge: "Biostatistics"
 heroImage: "/biostatistics/ct-scatter.png"

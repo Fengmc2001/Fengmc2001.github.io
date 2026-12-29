@@ -4,8 +4,8 @@ title:
   ja: "質問の言語や写真を替えると、忘却の効果はどう変わるか"
   zh: "更换提问语言或照片后，遗忘效果还在吗？"
 description:
-  en: "In my undergraduate research I compare changes in a vision-language model’s answers across inputs. Explore the evaluation on synthetic data, with paired outcomes and subject-level intervals."
-  ja: "卒業研究では、視覚言語モデルの回答の変化を入力ごとに比較しています。公開版では合成データで、正誤の入れ替わりと人物単位の区間推定を確認できます。"
+  en: "Change the question language or swap the photo. This example uses synthetic data to show how I compare answers before and after unlearning in my undergraduate research."
+  ja: "卒業研究で使う評価方法を、合成データで試せます。言語や写真を切り替えると、モデルの更新前後で正解から誤答に変わった割合と、その逆の割合を確認できます。"
   zh: "我的毕业研究关注输入变化对视觉语言模型遗忘效果的影响。公开版用合成数据展示正误变化和按人物重采样的区间估计。"
 section: research
 badge: VLM

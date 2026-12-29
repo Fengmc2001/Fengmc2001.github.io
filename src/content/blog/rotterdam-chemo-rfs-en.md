@@ -11,7 +11,7 @@ tags: ["biostatistics", "survival-analysis", "causal-inference", "overlap-weight
 
 [日本語](/ja/blog/rotterdam-chemo-rfs) · [中文](/zh/blog/rotterdam-chemo-rfs-zh) · [English](/blog/rotterdam-chemo-rfs-en)
 
-**[GitHub · Code / コード / 代码](https://github.com/Fengmc2001/rotterdam-chemo-rfs)**
+**[Compare five-year recurrence-free survival in the two populations](https://fengmc2001.github.io/rotterdam-chemo-rfs/?lang=en)**　·　**[GitHub · Code / コード / 代码](https://github.com/Fengmc2001/rotterdam-chemo-rfs)**
 
 Author: Ziyin Wu (WU ZIYIN). Based on the final presentation of August 18, 2026 and its accompanying R code. This is a personal educational solution, not an official answer, a peer-reviewed study, or medical advice. The public documentation was organized and translated with AI assistance; the presentation code is preserved separately.
 

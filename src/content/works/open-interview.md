@@ -1,15 +1,19 @@
 ---
 title:
   en: "OpenInterview Coach"
-  ja: "OpenInterview Coach で面接のシャドーイング"
-  zh: "OpenInterview Coach 跟读训练"
+  ja: "OpenInterview Coach で面接の受け答えを練習する"
+  zh: "OpenInterview Coach 面试跟读训练"
 description:
-  en: "A listening and shadowing app with 27 practice questions and 54 audio clips in Japanese, English and Chinese."
-  ja: "日本語・英語・中国語の全 27 問に、質問と回答例を読み上げた 54 本の合成音声を用意しました。"
-  zh: "日、英、中三语 27 道题和 54 段问题与示例回答的合成音频。"
+  en: "Listen to a question, record an answer and play it back. You can follow the instructions in English while practicing in Japanese. The 27 prompts and sample answers come with 54 synthesized audio clips."
+  ja: "質問を聞いて答えを録音し、お手本と聞き比べます。画面の言語と練習する言語は別々に選べます。日英中の全27問に質問と回答例の合成音声を付けました。"
+  zh: "可以用中文界面练日语面试。日英中三语共 27 道题，配有 54 段问题和示例回答的合成音频。"
 section: research
-badge: React
-projectUrl: "/OpenInterview-Coach/"
+badge: "React · MediaRecorder"
+projectUrl:
+  en: "/OpenInterview-Coach/?ui=en&deck=ja"
+  ja: "/OpenInterview-Coach/"
+  zh: "/OpenInterview-Coach/?ui=zh&deck=ja"
 pubDate: "2026-08-26"
-featured: false
+order: 8
+featured: true
 ---

@@ -1,38 +1,37 @@
 ---
 title: "項目反応理論（IRT）に基づく動的e-Testingシステムの構築"
-description: "従来のテスト理論の限界を克服し、IRT（2パラメータロジスティックモデル）、ベイズ推論、ニュートン法を用いて受験者の能力値を動的に推定するe-Testingシステムのフルスクラッチ開発。"
+description: "同じ正解数でも推定値が異なるのはなぜか。項目反応理論の2PLモデルを使ったブラウザ上の実験と、固定順の英語テストを紹介する。"
 pubDate: "2024-05-09"
 heroImage: "/irt-etesting/1.jpg"
 badge: "IRT / Web Sys"
 tags: ["item-response-theory", "bayesian", "maximum-likelihood", "newtons-method", "ui-ux"]
 ---
 
-## 身近な出発点
+[4問のデモを試す](https://fengmc2001.github.io/portfolio-projects/) · [Interactive demo](https://fengmc2001.github.io/portfolio-projects/?lang=en) · [English notes and source code](https://github.com/Fengmc2001/portfolio-projects/tree/main/irt-adaptive-testing-demo)
 
-同じ試験を受けても、受験者の得意分野や能力水準は大きく異なる。やさしすぎる問題だけでは高得点層の違いが見えにくく、難しすぎる問題だけでは初中級者の理解度を測りにくい。英語試験や資格試験の形式が見直されるときにも、限られた問題数でどのように受験者の能力を公平かつ細かく推定するかは重要な論点になる。
+## 同じ2問正解でも推定値が違うのはなぜか
 
-この問いに対して、項目反応理論（IRT）は、単なる正答率ではなく、問題ごとの難易度や識別力を考慮して能力値を推定する枠組みを与える。本プロジェクトでは、その考え方を Web 上で動く e-Testing システムとして実装することを試みた。
+4問のうち、Aさんは前の2問、Bさんは後ろの2問に正解しました。どの問題も難しさは同じです。後半の問題の識別力を前半の2倍にすると、この例ではAさんの推定値は −0.20、Bさんは +0.20 になります。上のデモで「同じにする」を押すと、2本の曲線はぴったり重なります。
 
-## 1. プロジェクトの概要 (Introduction)
+## 1. ブラウザ版で計算すること
 
-本プロジェクトでは、従来のテスト理論（正答率＝能力値）の限界を克服するため、現代テスト理論である項目反応理論（Item Response Theory: IRT）を用いたe-Testingシステムをフルスクラッチで構築しました。
-IRTは、TOEFLやSPIなどの大規模な適応型テスト（CAT）の基盤となる統計モデルであり、各問題の特性（難易度・識別力）と受験者の解答パターンから、受験者の真の能力値を確率的に推定します。
+授業で作ったのは、5問の英語テストです。出題順は固定し、解答のたびに能力値を更新します。4問のデモでは同じ計算を使い、識別力だけを変えたときの違いを見られるようにしました。
 
-本プロジェクトの目的は、単に理論を学ぶだけでなく、Webフロントエンド（HTML/JavaScript）を用いて実際に動作するテストシステムを実装し、さらに最尤推定やニュートン法を用いた最適化アルゴリズムをバックエンド（またはクライアントサイドのロジック）に統合することです。
+どちらも JavaScript で候補点を順に調べ、事後確率が最大の点を選びます。後半の C 言語の例は、連続値をニュートン法で求める別の計算です。
 
----
+**English.** Both response patterns score two out of four. With double the discrimination on the last two items, the grid estimates are −0.20 and +0.20. Give all four items equal discrimination and the curves coincide. The five-question quiz uses the same model and a fixed item order. The C example below illustrates an alternative optimizer.
 
 ## 2. コアとなる理論 (Core Theory)
 
 ### 2.1 ベイズの定理と最尤推定
-能力推定の根底には、結果（解答データ）から原因（受験者の能力）を逆算するベイズ推論と最尤推定（Maximum Likelihood Estimation: MLE）があります。
+ここでは解答パターンを観測した後の能力値の分布を考えます。
 
 $$
 P(\theta \mid X) = \frac{P(\theta)}{P(X)} P(X \mid \theta)
 \propto P(\theta)P(X \mid \theta)
 $$
 
-ここで、$X$ は受験者の解答パターン、$\theta$ は受験者の能力値です。尤度 $P(X \mid \theta)$ を最大化する $\theta$ を探すことが、能力値推定の基本アプローチとなります。
+$X$ は解答パターン、$\theta$ は能力値です。最尤推定では尤度 $P(X\mid\theta)$ を最大にする値を探します。ここで採用するのは、標準正規分布の事前密度を掛けた事後密度が最大になる値（MAP 推定値）です。
 
 ### 2.2 2パラメータロジスティックモデル（2PLM）
 本システムでは、項目 $i$ に対する受験者 $j$ の正答確率を以下の2パラメータロジスティックモデルで定義します。
@@ -52,8 +51,9 @@ $$
 
 ## 3. 数式の導出と展開 (Derivations & Expansions)
 
-### 3.1 複数問題に対する対数尤度関数の最大化
-局所独立性（各問題への解答が独立である）を仮定すると、複数問題の解答パターン $X_i = (x_{i1}, x_{i2}, \dots, x_{i n_i})$ に対する尤度は、各問題の正答・誤答確率の積となります。計算誤差を防ぐため、対数尤度関数 $\ln P(\theta \mid X_i)$ を最大化します。
+### 3.1 対数事後密度を使った推定
+
+能力値を固定すれば各設問への解答は互いに独立だと仮定します。プログラムでは小さな確率を何度も掛ける代わりに対数を足し、正規化する前に最大値を引いています。
 
 $$
 \hat{\theta}
@@ -80,7 +80,7 @@ $$
 $$
 
 ### 3.3 ニュートン法による最適化アルゴリズム
-対数尤度関数（対数事後）の最大値は解析的に求められないため、一階微分（勾配）と二階微分（ヘッセ行列）を用いた反復的な数値最適化であるニュートン法を実装しました。
+連続値で解く場合は、対数事後密度を $f$ として、次の式で更新を繰り返すこともできます。
 
 $$
 \theta_{\mathrm{new}}
@@ -90,110 +90,58 @@ $$
 
 ---
 
-## 4. 実装と独自の工夫 (Implementation & Ingenuity)
+## 4. 数値計算とテスト画面
 
 ![システム全体の構成図](/irt-etesting/irt-system-overview.png)
 
-### 4.1 ニュートン法による能力値推定ロジック (C言語)
-対数尤度関数（対数事後）の最大化のため、C言語にてロジスティック関数から尤度、勾配、ヘッセ行列を算出するニュートン法アルゴリズムを実装しました。事前分布として標準正規分布 $N(0,1)$ を組み込んでいます。
+### 4.1 連続値で解く例（C言語）
+
+標準正規分布の事前分布を置くと、対数事後密度の一階微分には $-\theta$、二階微分には $-1$ が加わります。ここでもブラウザ版と同じ $D=1.7$ を使います。固定した4問で更新を確認する短い例です。
 
 ```c
-// 2パラメータロジスティック関数の定義
-double logistic(double a, double theta, double b) {
-    return 1.0 / (1.0 + exp(-a * (theta - b)));
+#include <math.h>
+#include <stdio.h>
+
+static double estimate(const int x[4], const double a[4]) {
+    double theta = 0;
+    for (int step = 0; step < 40; ++step) {
+        double grad = -theta;
+        double hess = -1;
+        for (int j = 0; j < 4; ++j) {
+            const double slope = 1.7 * a[j];
+            const double p = 1 / (1 + exp(-slope * theta));  // b = 0
+            grad += slope * (x[j] - p);
+            hess -= slope * slope * p * (1 - p);
+        }
+        const double change = grad / hess;
+        theta -= change;
+        if (fabs(change) < 1e-10) return theta;
+    }
+    return NAN;
 }
 
-// 対数尤度関数 (Log-likelihood + Log-prior)
-double log_likelihood(double theta, double a[], double b[], int x[], int size) {
-    double likelihood_sum = 0.0;
-    for (int i = 0; i < size; i++) {
-        double p_i = logistic(a[i], theta, b[i]);
-        likelihood_sum += x[i] * log(p_i) + (1 - x[i]) * log(1 - p_i);
-    }
-    double prior = -0.5 * theta * theta;
-    return likelihood_sum + prior;
-}
-
-// ヘッセ行列 (Second derivative) の算出
-double log_likelihood_double_prime(double theta, double a[], double b[], int x[], int size) {
-    double hessian_sum = 0.0;
-    for (int i = 0; i < size; i++) {
-        double p_i = logistic(a[i], theta, b[i]);
-        hessian_sum -= a[i] * a[i] * p_i * (1 - p_i);
-    }
-    return hessian_sum - 1.0; 
-}
-
-// ニュートン法による最適化ループ
-double newtons_method(double theta_init, double a[], double b[], int x[], int size) {
-    double theta = theta_init;
-    for (int i = 0; i < MAX_ITER; i++) {
-        double grad = log_likelihood_prime(theta, a, b, x, size);
-        double hess = log_likelihood_double_prime(theta, a, b, x, size);
-        double theta_new = theta - grad / hess;
-        if (fabs(theta_new - theta) < TOL) break;
-        theta = theta_new;
-    }
-    return theta;
+int main(void) {
+    const int a_first[] = {1, 1, 0, 0}, b_last[] = {0, 0, 1, 1};
+    const double slopes[] = {1, 1, 2, 2};
+    printf("%.4f %.4f\n", estimate(a_first, slopes), estimate(b_last, slopes));
+    return 0;
 }
 ```
 
-### 4.2 独自の工夫：UI/UX改善による能力値推定精度の向上
-単なる理論の実装にとどまらず、動的e-Testingシステムのフロントエンド（JavaScript/HTML）開発において、ヒューマンエラー（誤操作や適当な解答）が能力値推定に与える悪影響（過小評価）を防ぐための独自のアプローチを実装しました。
+このコードでは −0.2133 と +0.2133 を得ました。ブラウザの4問のデモでの値が −0.20 と +0.20 になるのは、候補点を 0.05 刻みにしているためです。5問のテストでは 0.1 刻みにしています。
 
-1. 「わからない（スキップ）」機能: 解答に確信がない場合、適当に解答して誤答となる（=能力値が不当に下がる）のを防ぐため、未回答(`-1`)の選択肢を実装しました。この機能により、未回答の項目は能力値推定の計算（フィルター）から除外され、ノイズのない高精度な推定が可能になります。
-2. 状態保存と復元機能（Undo）: テスト中に誤って選択してしまった場合のために、各設問解答時のすべての状態履歴（問題番号、現在の能力値、解答配列、出題履歴など）をオブジェクトとして `exam.history` スタックに保存し、「戻る」ボタンで完全に状態を復元（ポップ）できる機能を独自に設計・実装しました。
+### 4.2 未回答と解答のやり直し
+
+英語テストでは「わからない」を選ぶと、記録上の値を `-1` とし、その問題を計算から外します。全問を飛ばした場合には推定値を表示しません。解答済みの設問だけを使うため、どの設問が抜けたかによって結果が変わる点には注意が必要です。
 
 ```javascript
-// 独自の工夫1: 状態のバックアップと復元
-const continueTesting = async () => {
-  let item = await getItem(exam.n);
-  if (item.type !== 'confidence') {
-    // 現在のステータスを深いコピーで履歴スタックに保存
-    exam.history.push({
-      n: exam.n,
-      theta: exam.theta,
-      x: [...exam.x],
-      bank: [...exam.bank],
-      ans: [...exam.ans],
-      time: [...exam.time]
-    });
-  }
-
-  const choice = parseInt(document.getElementById('exam-box').choices.value);
-
-  if (choice == 4) { 
-    // 独自の工夫2: 「わからない」を選択した場合 (-1として記録)
-    exam.x.push(-1); 
-    exam.ans.push("未回答");
-  } else {
-    // 有効回答の場合
-    exam.x.push(choice == item.correct ? 1 : 0);
-    exam.ans.push(item.choices[choice]);
-    exam.bank.push(item);
-    
-    // 未回答(-1)を filter 関数で除外して能力値(theta)を高精度に再計算
-    exam.theta = estimation(exam.x.filter(v => v >= 0), exam.bank, -3, 3, 0.1);
-  }
-  exam.n++;
-}
-
-// 履歴スタックを用いたUndo（戻る）機能
-const goBack = async () => {
-  if (exam.history.length === 0) return;
-
-  const prev = exam.history.pop();
-  exam.n = prev.n;
-  exam.theta = prev.theta;
-  exam.x = prev.x;
-  exam.bank = prev.bank;
-  exam.ans = prev.ans;
-  exam.time = prev.time;
-  
-  const item = await getItem(exam.n);
-  createExam(item); // 前の問題を再描画
-}
+const scored = exam.x.filter(value => value >= 0);
+exam.theta = estimation(scored, exam.bank, -3, 3, 0.1);
 ```
+
+「前の問題へ」を押すと、解答直前の記録を `exam.history` から取り出します。問題番号と能力値に加えて、使った項目、回答、所要時間も復元します。[実装はこちらです。](https://github.com/Fengmc2001/portfolio-projects/blob/main/irt-adaptive-testing-demo/src/3_functions.js)
+
+以下は演習当時の画面です。現在の結果表では、未回答と誤答を別に表示しています。
 
 ![解答画面のインタフェース例](/irt-etesting/samplegraph2.png)
 
@@ -201,8 +149,9 @@ const goBack = async () => {
 
 ![試験終了後の結果表示画面](/irt-etesting/irt-result.png)
 
-### 4.3 統計的考察：主観的自信度と推定能力値の乖離分析
-システム実装後、複数名の被験者データを収集し、算出した推定能力値 $\theta$ と正答率、および被験者の「主観的な自信度（5段階評価）」のピアソン相関係数 $r$ を算出して分析を行いました。
+### 4.3 自信度と能力値
+
+演習時の記録では、5段階の自己評価 $C_i$ と能力の推定値 $\theta_i$ について、次の標本相関を得ました。
 
 $$
 r
@@ -217,19 +166,11 @@ r
 \approx -0.039
 $$
 
-分析の結果、能力値 $\theta$ と正答率には強い正の相関が確認されましたが、「主観的な自信度」と「推定能力値」の相関係数はほぼゼロ（無相関）でした。
-これは、識別力 $a$ が極端に高い問題（難易度 $b$ は低いが、能力の高低を鋭く分ける問題）において、被験者が誤答した場合にペナルティが大きく働き、本人の自信とは裏腹に能力値が低く推定されうるという、IRT におけるパラメータの影響を示唆する結果と考えられる（ただし被験者数が少なく、相関係数の有意性検定も行っていないため、解釈は限定的である）。
+今回の標本では、自信度と能力の推定値の間に強い直線的な関係は見られませんでした。参加者が少なく、相関の原因や他の集団にも当てはまるかは分かりません。公開デモの2人は架空の例で、この集計には含まれていません。
 
----
+## 5. 次に調べたいこと
 
-## 5. 結論と今後の展望 (Conclusion & Future Work)
-本プロジェクトでは、統計理論である項目反応理論（IRT）を、数学的な導出からバックエンドのアルゴリズム実装、そしてフロントエンドの動的Webアプリケーション構築に至るまで一貫して実現しました。
-
-特に、理論をシステムに落とし込む過程で発生するヒューマンエラーに対し、「わからない」ボタンによるノイズ除去と操作ミスの取り消し機能（Undoスタック）を独自に実装したことで、能力値推定の精度と信頼性を大幅に向上させることができました。
-
-今後は、解答時間や誤謬率などの複数の評価指標を統合的に取り扱う多次元IRTアルゴリズムへの拡張や、受験者の特性を踏まえた個別最適化問題（適応的アイテム選択）の探索、さらに長期的な学習履歴に基づく予測モデルの開発へと展開していきたいと考えています。
-
----
+「わからない」を選ぶ人ほど難しい設問を飛ばすなら、回答した項目だけで推定したときに偏りが出るかもしれません。次に試すなら、同じ能力値から解答を生成し、無作為に欠測させた場合と、難しい問題ほど欠測しやすくした場合で推定誤差を比較します。
 
 ## 関連リポジトリ
 
@@ -250,7 +191,7 @@ $$
         <p class="m-0 text-sm font-medium text-slate-500">GitHub</p>
         <p class="m-0 mt-1 text-lg font-semibold text-slate-900">irt-adaptive-testing-demo</p>
         <p class="m-0 mt-2 text-sm leading-relaxed text-slate-600">
-          IRT に基づく適応型 e-Testing デモのソースコードと関連ファイル。
+          5問の英語テストと、2PL モデルを使った推定のコード。
         </p>
       </div>
     </div>

@@ -5,7 +5,8 @@ import HorizontalCard from "../components/HorizontalCard.astro";
 import TimelineCurve from "../components/TimelineCurve.astro";
 import { getCollection } from "astro:content";
 import createSlug from "../lib/createSlug";
-import { featuredWorks, workCard } from "../lib/works";
+import ProjectEntry from "../components/ProjectEntry.astro";
+import { featuredWorks } from "../lib/works";
 import { isPublicNote, notesForLocale } from "../lib/blogFilters";
 
 const posts = notesForLocale(await getCollection("blog"), "en")
@@ -38,25 +39,7 @@ const timelineItems = [
 
 <BaseLayout sideBarActiveItemID="home" title="Ziyin Wu | Vision-language models, robotics and biostatistics" lang="en" description="I study Information Engineering at Tokyo University of Science. My undergraduate work looks at multilingual unlearning in vision-language models. I also build robot simulations in Python and analyze time-to-event data in R." showParticles={false} image="/physical-ai/stack.jpg">
   <PortfolioIntro lang="en" />
-  {
-    selectedWorks.map((work) => {
-      const card = workCard(work, "en", { useSummary: true });
-
-      return (
-        <>
-          <HorizontalCard
-            title={card.title}
-            img={card.img}
-            desc={card.desc}
-            url={card.url}
-            target="_self"
-            badge={card.badge}
-          />
-          <div class="divider my-0" />
-        </>
-      );
-    })
-  }
+  {selectedWorks.map((work) => <ProjectEntry work={work} locale="en" />)}
 
   <div>
     <div class="text-2xl w-full font-bold mb-4 mt-8">Latest notes</div>

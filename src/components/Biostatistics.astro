@@ -1,0 +1,82 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectEntry from "./ProjectEntry.astro";
+import { workCard, type Locale } from "../lib/works";
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const prefix = locale === "en" ? "" : "/" + locale;
+const text = {
+  ja: {
+    title: "生物統計とデータ解析",
+    intro: "同じデータから出発しても、比較する集団や打ち切りの扱いで見えるものは変わります。最初の例では2つの集団を切り替えられます。続く3つは R を使った授業の演習です。",
+    notes: "ほかのノート", reports: "授業のレポート", pdf: "各レポートの本文を日本語で読めます。シミュレーションを再実行する場合は、上の各項目から現在のコードを開いてください。",
+    award: "統計検定 準1級　最優秀成績賞", guide: "受験記（中国語）", plan: "今後は、観察データを使うときに治療開始時点をどうそろえるかを、標的試験エミュレーションの観点から考えたいです。"
+  },
+  en: {
+    title: "Biostatistics and data analysis",
+    intro: "Which patients enter a comparison? What happens when follow-up ends early? Start with two ways to look at the Rotterdam cohort, then explore three exercises in R.",
+    notes: "Related notes", reports: "Course reports in Japanese", pdf: "These are reading copies of the original write-ups. The code links above point to the current versions of the analyses.",
+    award: "Japan Statistical Society Certificate Grade Pre-1 · Best Performance Award", guide: "Study notes in Chinese", plan: "I’m interested in how to align the start of treatment and follow-up when emulating a target trial with observational data."
+  },
+  zh: {
+    title: "生物统计与数据分析",
+    intro: "哪些人进入了比较？提前结束随访会如何影响估计？这里收录了 Rotterdam 队列分析和三项 R 语言课程练习。",
+    notes: "其他笔记", reports: "日文课程报告", pdf: "这些是原始报告的公开阅读版。复算时可使用上方每项分析所附的新版代码。",
+    award: "日本统计检定准 1 级 · 最優秀成績賞", guide: "备考记录", plan: "我想进一步研究如何在观察数据中模拟目标试验，尤其是如何对齐治疗开始和随访起点。"
+  },
+}[locale];
+const works = await getCollection("works");
+const get = (id: string) => {
+  const entry = works.find(work => work.slug === id);
+  if (!entry) throw new Error("Missing biostatistics entry " + id);
+  return entry;
+};
+const reports = [
+  ["simulated-clinical-trial-cards", "/biostatistics/simulated-clinical-trial-report.pdf"],
+  ["kaplan-meier-survival-analysis", "/biostatistics/kaplan-meier-report.pdf"],
+  ["multiple-linear-regression-analysis", "/multiple-linear-regression-analysis/multiple-linear-regression-report.pdf"]
+];
+const related = ["biostatistics-research-proposal", "statistical-inference-hypothesis-testing", "bayesian-prior-mixture-model", "simple-linear-regression-analysis"];
+---
+<BaseLayout title={text.title} description={text.intro} lang={locale} sideBarActiveItemID="biostat" showParticles={false}>
+  <div class="collection">
+    <h1>{text.title}</h1>
+    <p class="lead">{text.intro}</p>
+    <ProjectEntry work={get("rotterdam-chemo-rfs")} locale={locale} />
+    {reports.map(([id]) => <ProjectEntry work={get(id)} locale={locale} />)}
+    <section>
+      <h2>{text.reports}</h2>
+      <p>{text.pdf}</p>
+      <ul>
+        {reports.map(([id, route]) => <li><a href={route} data-astro-reload>{workCard(get(id), locale).title}<span>PDF ↗</span></a></li>)}
+      </ul>
+    </section>
+    <section>
+      <h2>{text.notes}</h2>
+      <p>{text.plan}</p>
+      <ul>
+        {related.map(id => {
+          const {title, url} = workCard(get(id), locale);
+          return <li><a href={url}>{title}<span>→</span></a></li>;
+        })}
+      </ul>
+    </section>
+    <aside><strong>{text.award}</strong><a href={prefix + "/blog/jssc-pre1-experience/"}>{text.guide} →</a></aside>
+  </div>
+</BaseLayout>
+<style>
+  .collection{max-width:850px;color:#172f36}
+  h1{font-size:clamp(1.8rem,3vw,2.3rem);font-weight:710;line-height:1.22;letter-spacing:-.024em}
+  p{margin:.65rem 0;line-height:1.77;max-width:740px;text-wrap:pretty}
+  .lead{margin:1rem 0 1.55rem}
+  section{margin:2rem 0}
+  h2{font-size:1.35rem;font-weight:680}
+  ul{margin:1rem 0}
+  li{border-top:1px solid #dbe6e5}
+  a{color:#00605b;font-weight:560;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.68rem 0}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  span{font-size:.81rem;flex-shrink:0}
+  aside{margin:1.2rem 0;background:#eff5f3;padding:1rem 1.3rem .36rem;border-radius:12px}
+</style>

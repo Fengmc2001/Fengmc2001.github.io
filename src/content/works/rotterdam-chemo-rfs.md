@@ -1,18 +1,18 @@
 ---
 title:
-  en: "Rotterdam Breast Cancer: Confounding, Overlap Weighting & RFS"
-  ja: "Rotterdam乳がんデータ：交絡・Overlap weighting・無再発生存"
-  zh: "Rotterdam乳腺癌数据：混杂、重叠加权与无复发生存"
+  en: "Which patients are we comparing?"
+  ja: "5年無再発生存率を、どの集団で比べるか"
+  zh: "比较五年无复发生存率时，比较的是哪两群人？"
 description:
-  en: "A reproducible analysis of 2,982 patients: crude Kaplan–Meier comparison, positivity diagnostics, and node-positive overlap-weighted RFS/RMST. Full Japanese, Chinese and English walkthroughs."
-  ja: "2,982例の未調整KM比較から正値性の確認、リンパ節陽性例のOWによるRFS・RMSTまで。最終発表コードと再現結果を日・中・英で公開。"
-  zh: "从2,982例患者的未调整KM比较，到正值性诊断及淋巴结阳性患者的OW加权RFS、RMST。日中英三语流程、最终代码与复现结果。"
-section: "research"
-badge: "Biostatistics"
+  en: "The five-year difference changes sign when I restrict the Rotterdam cohort and apply overlap weights. Switch between the two estimates to see who contributes to each one."
+  ja: "Rotterdam の全2,982例で比べた場合と、リンパ節転移陽性例に絞り、患者背景の重なりに応じて重み付けした場合で、差の向きが変わります。2つの集団を切り替えて確認できます。"
+  zh: "从 Rotterdam 全部 2,982 例的粗比较切换到淋巴结阳性人群的重叠加权比较。两次估计的差值方向相反，目标人群和权重也都变了。"
+section: research
+badge: "R · Survival analysis"
 heroImage: "/biostatistics/rotterdam-chemo-rfs/presentation-plot-04.png"
 projectUrl:
-  en: "/blog/rotterdam-chemo-rfs-en"
-  ja: "/ja/blog/rotterdam-chemo-rfs"
+  en: "/rotterdam-chemo-rfs/?lang=en"
+  ja: "/rotterdam-chemo-rfs/"
   zh: "/zh/blog/rotterdam-chemo-rfs-zh"
 pubDate: "2026-09-05"
 order: 3

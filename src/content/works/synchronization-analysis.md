@@ -1,15 +1,15 @@
 ---
 title:
-  en: "Metronome Synchronization Analysis"
-  ja: "メトロノーム同期現象解析"
+  en: "Measuring the tempo of a metronome on video"
+  ja: "映像からメトロノームのテンポを測る"
   zh: "节拍器同步现象分析"
 summaryTitle:
   en: "Synchronization Phenomenon Analysis"
   ja: "同期現象解析"
   zh: "同步现象分析"
 description:
-  en: "Video-based analysis of metronome synchronization using OpenCV, HSV segmentation, centroid tracking, angle estimation, and time-series visualization."
-  ja: "OpenCV、HSV 色領域抽出、重心追跡、角度推定、時系列可視化を用いたメトロノーム同期現象の動画解析。"
+  en: "I tracked the angle of each pendulum in a group experiment. The OpenCV example generates its own test video so you can check the result against a known tempo."
+  ja: "班で撮影した映像から振り子の角度を求めました。公開コードには、既知のテンポで動くマーカーの映像を作り、測定値を確かめる例もあります。"
   zh: "使用 OpenCV、HSV 色彩分割、重心追踪、角度估计和时间序列可视化分析节拍器同步现象。"
 summary:
   en: "Computer vision and time-series analysis of metronome synchronization using Python and OpenCV."

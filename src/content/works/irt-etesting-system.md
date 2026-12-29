@@ -1,18 +1,19 @@
 ---
 title:
-  en: "項目反応理論（IRT）に基づく動的e-Testingシステムの構築"
-  ja: "項目反応理論（IRT）に基づく動的 e-Testing システムの構築"
-  zh: "基于项目反应理论（IRT）的动态 e-Testing 系统构建"
+  en: "Two correct answers each. The same estimate?"
+  ja: "同じ2問正解でも、能力の推定値は同じ？"
+  zh: "同样答对两道题，能力估计值也相同吗？"
 description:
-  en: "従来のテスト理論の限界を克服し、IRT（2パラメータロジスティックモデル）、ベイズ推論、ニュートン法を用いて受験者の能力値を動的に推定するe-Testingシステムのフルスクラッチ開発。"
-  ja: "従来のテスト理論の限界を克服し、IRT、ベイズ推論、ニュートン法を用いて受験者の能力値を動的に推定する e-Testing システムの開発。"
-  zh: "使用 IRT、贝叶斯推断和牛顿法动态估计受试者能力值的 e-Testing 系统开发。"
-section: "writing"
-badge: "IRT / Web Sys"
-heroImage: "/irt-etesting/1.jpg"
-projectUrl: "/blog/irt_etesting_system"
+  en: "One person gets the first two questions right, the other the last two. Move the slider to see when their ability estimates coincide."
+  ja: "4問とも難しさは同じです。後半2問の識別力だけを変えると、前半に正解した人と後半に正解した人の推定値がどう動くかを試せます。"
+  zh: "四道题的难度固定。调整后两题的区分度，看两种答题模式的后验分布如何变化。"
+section: research
+badge: "JavaScript · IRT"
+projectUrl:
+  en: "/portfolio-projects/?lang=en"
+  ja: "/portfolio-projects/"
+  zh: "/portfolio-projects/?lang=en"
 pubDate: "2024-05-09"
-order: 50
-featured: false
-visibleIn: ["en"]
+order: 7
+featured: true
 ---
