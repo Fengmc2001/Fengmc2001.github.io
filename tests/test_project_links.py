@@ -42,7 +42,7 @@ class ProjectLinksTest(unittest.TestCase):
                 self.assertEqual(page.launches["physical-ai"]["href"], prefix + "physical-ai/")
                 self.assertTrue(set(("tabito-payroll-system", "small-data-building-classification")) <= page.launches.keys())
                 linked = ["multilingual-mllm-unlearning", "interview-practice", "open-interview",
-                          "irt-etesting-system", "ai-video-workflow"]
+                          "irt-etesting-system", "ai-video-workflow", "score-search"]
                 if locale != "zh":
                     linked.append("rotterdam-chemo-rfs")
                 for slug in linked:

@@ -36,6 +36,7 @@ const projects: Record<string, Links> = {
   "ai-video-workflow": { action: "watch", repo: "ai-video-workflow" },
   "small-data-building-classification": { action: "inspect", repo: "small-data-building-classification", example: "src/compare.py" },
   "tabito-payroll-system": { action: "inspect", repo: "tabito-payroll-system", example: "scripts/settlement-example.mjs" },
+  "score-search": { action: "compare", repo: "sql_university_research-public", example: "query.sql" },
   "synchronization-analysis": { action: "read", repo: "portfolio-projects/tree/main/metronome-synchronization-analysis" },
   "kaplan-meier-survival-analysis": { action: "read", repo: "portfolio-projects/tree/main/kaplan-meier-survival-estimation" },
   "multiple-linear-regression-analysis": { action: "read", repo: "portfolio-projects/tree/main/multiple-linear-regression-analysis" },
@@ -48,6 +49,8 @@ const preview = links.preview ? "/project-previews/" + links.preview + "-" + (lo
 const isOtherSite = !card.url.startsWith(prefix + "/blog/") && !card.url.startsWith(prefix + "/physical-ai/");
 const table = work.slug === "small-data-building-classification"
   ? { title: labels.validation, rows: [["SVM", "75.38%"], ["Stack", "74.75%"]] }
+  : work.slug === "score-search"
+    ? { title: locale === "ja" ? "架空の成績表・第1回" : locale === "en" ? "Round 1 · Fictional data" : "虚构成绩 · 第一次", rows: [["S01", "32 + NULL → NULL"], ["S02", "32 + 0 → 32"]] }
   : work.slug === "tabito-payroll-system"
     ? { title: labels.example, rows: [[labels.change, "¥13,500"], [labels.void, "¥1,500"]] }
     : null;
@@ -98,6 +101,7 @@ const table = work.slug === "small-data-building-classification"
   .small,.numbers{border-radius:9px;background:#eff5f3;padding:18px 15px;font-variant-numeric:tabular-nums}
   .numbers dl>div{display:flex;justify-content:space-between;gap:6px;align-items:baseline;border-top:1px solid #d6e2dc;margin-top:7px;padding-top:6px;font-size:.82rem}
   dd{font-weight:650;color:#095854;font-size:1rem}
+  [data-work='score-search'] dd{font-size:.86rem}
   @media(max-width:720px){
     .work{display:block;padding:22px 0}
     figure,.numbers{max-width:385px;margin:0 0 14px}
