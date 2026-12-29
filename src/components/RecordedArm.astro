@@ -1,0 +1,143 @@
+---
+import run from "../data/physicalAI.json";
+import type { Locale } from "../lib/works";
+const { lang } = Astro.props as { lang: Locale };
+const text = {
+  ja:{
+    title:"積み重ねたブロックを、崩さずに運ぶ",
+    intro:"青と黄色をいったん別々のトレーへ。次に青を押し出し、その上に黄色を積んでトレー B まで運びます。赤は最初の位置から動かせません。",
+    course:"松尾・岩澤研究室 主催公開講座「Physical AI 応用編1」最終課題　2026 年 11 月修了",
+    steps:["青を A へ","黄色を B へ","青を押し出す","黄色を重ねる","2 個を B へ"],
+    video:"シミュレーション記録（音声なし）",seek:"操作を選ぶと、その場面から再生します。",speed:"再生速度",sample:"位置データ",blue:"青の高さ",yellow:"黄色の高さ",dist:"中心の水平距離",note:"高さは各ブロックの中心座標です。表示は映像に最も近い記録時点の値です。",
+    question:"途中で積み重ねが崩れなかったか",peak:"最大のずれを映像で確認",summary:"搬送中の 389 点で、青と黄色の中心の水平距離は最大 0.266 mm でした。赤の最大変位は全区間で 0.001 mm 未満です。固定配置での正式な試行は 1 回で、5 段階の操作が 7 項目の判定条件を満たしました。",
+    implementation:"画像から動作まで",detail:"Qwen3-VL-8B-Instruct に初期画像と日本語・英語・中国語が混じった指示を渡し、操作の種類と順序を JSON で受け取ります。赤を動かす手順や不明な物体 ID は実行前に弾きます。制御側は操作ごとに Genesis の座標を読み直して軌道を計算します。2 個を一緒につかめるように、Franka Panda の指先を延長しました。",
+    limits:"追加学習や実機での検証は行っていません。保存した位置履歴を使えば、GPU がなくても判定を再現できます。",
+    source:"コードと再現手順",report:"説明資料（日本語）",history:"位置履歴",caption:"搬送中の水平距離（mm）",back:"プロジェクト一覧"
+  },
+  en:{
+    title:"Moving a stack of blocks without knocking it over",
+    intro:"The arm puts blue and yellow on separate trays, pushes blue off its tray, stacks yellow on top and moves the pair to tray B. Red has to stay put throughout.",
+    course:"Final project for Physical AI 応用編1, an open course from the Matsuo–Iwasawa Lab. Completed in November 2026.",
+    steps:["Blue to A","Yellow to B","Push blue","Stack yellow","Carry both"],
+    video:"Recorded simulation without sound",seek:"Choose a step to play it from the start.",speed:"Playback speed",sample:"Position sample",blue:"Blue height",yellow:"Yellow height",dist:"Horizontal gap",note:"Heights refer to block centers. Values come from the nearest recorded sample.",
+    question:"Did the blocks stay stacked in transit?",peak:"Jump to the largest offset",summary:"Across 389 samples during transport, the largest horizontal distance between the two centers was 0.266 mm. Red moved less than 0.001 mm over the whole recording. All seven checks passed across the five steps in one formal run with a fixed layout.",
+    implementation:"From a camera frame to a motion",detail:"I gave Qwen3-VL-8B-Instruct an initial image and one instruction mixing Japanese, English and Chinese. The model returned a sequence of operations in JSON. The program checks the object IDs and rejects plans that use red. Before each action, the controller reads the current coordinates from Genesis and computes a trajectory. I extended the simulated Franka Panda fingers to grip both blocks at once.",
+    limits:"I used the model without fine-tuning and tested only in simulation. The recorded positions let you repeat the checks on a CPU.",
+    source:"Code and replay instructions",report:"Report (Japanese)",history:"Trajectory",caption:"Horizontal offset during transport (mm)",back:"All projects"
+  },
+  zh:{
+    title:"叠好两块积木，再一起搬运",intro:"先分开放好蓝块和黄块，把蓝块推出托盘，再把黄块叠到蓝块上，一起搬到 B。红块始终不能移动。",
+    course:"松尾・岩澤研究室公开课 Physical AI 応用編1 最终项目，2026 年 11 月修了。",steps:["蓝块到 A","黄块到 B","推出蓝块","叠放黄块","共同搬运"],
+    video:"仿真实录，无声音",seek:"点击任一步骤，从对应位置开始播放。",speed:"播放速度",sample:"位置采样",blue:"蓝块高度",yellow:"黄块高度",dist:"中心水平间距",note:"高度指积木中心坐标。数值对应距离视频时刻最近的采样点。",
+    question:"搬运途中，积木相对移动了吗？",peak:"跳到偏移最大的时刻",summary:"搬运过程中共 389 个采样点，两个中心的最大水平偏移为 0.266 毫米。红块全程最大位移小于 0.001 毫米。固定场景下的一次正式试验完成了五步操作，满足七项判定条件。",
+    implementation:"模型规划和仿真控制",detail:"我把初始画面和一条混合日、英、中的指令交给 Qwen3-VL-8B-Instruct，取得 JSON 动作序列。程序会拒绝未知物体与涉及红块的计划。每次执行前，控制器都会从 Genesis 读取最新坐标并计算轨迹。为了同时抓住两块积木，我加长了仿真中 Franka Panda 的夹指。",
+    limits:"没有额外训练模型或在实机上验证。利用已保存的轨迹可以直接在 CPU 上复算。",source:"代码与复算步骤",report:"日文技术报告",history:"位置记录",caption:"搬运中的水平偏移（毫米）",back:"所有项目"
+  }
+}[lang];
+const repo="https://github.com/Fengmc2001/vla-trial-physical-ai-2026";
+const transport=run.rows.filter(r=>r[0]>=run.start[4]&&r[0]<=run.end);
+const peak=transport.reduce((a,b)=>a[3]>b[3]?a:b);
+const points=transport.map(row=>[((row[0]-run.start[4])/(run.end-run.start[4])*640).toFixed(2), (80-row[3]/.3*76).toFixed(2)].join(",")).join(" ");
+---
+<article class="arm">
+  <div class="caption">Qwen3-VL &nbsp; / &nbsp; Genesis &nbsp; / &nbsp; Franka Panda</div>
+  <h1>{text.title}</h1>
+  <p>{text.intro}</p>
+  <a class="course" href="https://weblab.t.u-tokyo.ac.jp/lecture/course-list/physical-ai/advanced1/">{text.course}</a>
+  <arm-run>
+    <script type="application/json" is:inline set:html={JSON.stringify(run)} />
+    <div class="screen">
+      <video controls muted playsinline preload="metadata" width="960" height="720" poster="/physical-ai/initial.png" src="/physical-ai/run.mp4" aria-label={text.video}></video>
+      <div class="readings">
+        <p>{text.sample} <strong data-v="0"></strong></p>
+        <dl>{[text.blue,text.yellow,text.dist].map((name,i)=><div><dt>{name}</dt><dd data-v={i+1}></dd></div>)}</dl>
+        <small>{text.note}</small>
+      </div>
+    </div>
+    <div class="seek"><small>{text.seek}</small><label>{text.speed} <select>{[1,2,4].map(rate=><option value={rate}>{rate}×</option>)}</select></label></div>
+    <nav>{text.steps.map((step,i)=><button type="button" data-time={run.start[i]}><b>{'0'+(i+1)}</b>{step}</button>)}</nav>
+    <h2>{text.question}</h2>
+    <p>{text.summary}</p>
+    <figure>
+      <figcaption>{text.caption}</figcaption>
+      <svg viewBox="-40 0 693 105" role="img" aria-label={text.caption + " · max 0.266 mm"}>
+        {[0,.1,.2,.3].map(y=><g><text x="-32" y={84-y/.3*76}>{y.toFixed(1)}</text><path d={'M0 '+(80-y/.3*76)+'h640'} stroke="#d5dfde"/></g>)}
+        <polyline points={points} fill="none" stroke="#086e64" stroke-width="2"/>
+        <line data-line x1="0" x2="0" y1="0" y2="80" stroke="#b64520" stroke-width="2" visibility="hidden" />
+        <text y="100">80.25 s</text><text text-anchor="end" x="640" y="100">119.00 s</text>
+      </svg>
+      <button data-time={peak[0]} data-peak>{text.peak} · {peak[0]} s</button>
+    </figure>
+  </arm-run>
+  <h2>{text.implementation}</h2><p>{text.detail}</p><p>{text.limits}</p>
+  <div class="links">
+    <a href={lang==="en"?repo+"/blob/main/README.en.md":repo}>{text.source} ↗</a>
+    <a href={repo+"/tree/main/delivery"}>{text.report} ↗</a>
+    <a href={repo+"/tree/main/examples/validated_multistep_run"}>{text.history} ↗</a>
+  </div>
+  <a href={(lang==="en"?"":"/"+lang)+"/projects/"}>← {text.back}</a>
+</article>
+<script>
+if(!customElements.get("arm-run")){
+  customElements.define("arm-run",class extends HTMLElement{
+    connectedCallback(){
+      if(this.dataset.ready)return;
+      this.dataset.ready="1";
+      const video=this.querySelector("video")!;
+      const run=JSON.parse(this.querySelector("script")!.textContent!);
+      const samples:number[][]=run.rows;
+      const cursor=this.querySelector("[data-line]")!;
+      const fields=this.querySelectorAll("[data-v]");
+      const nav=this.querySelectorAll<HTMLButtonElement>("nav button");
+      const select=this.querySelector("select")!;
+      const draw=()=>{
+        if(video.seeking) return;
+        const t=Math.max(0,video.currentTime-run.lead);
+        let a=0,b=samples.length-1;
+        while(a<b){const mid=(a+b)>>1;if(samples[mid][0]<t)a=mid+1;else b=mid;}
+        const near=a>0&&t-samples[a-1][0]<samples[a][0]-t?a-1:a;
+        const row=samples[near];
+        fields.forEach((el,i)=>el.textContent=i===0?row[0].toFixed(2)+" s":row[i].toFixed(3)+" mm");
+        nav.forEach((el,i)=>el.setAttribute("aria-current",String(t>=run.start[i]&&t<(run.start[i+1]??Infinity))));
+        const x=640*(row[0]-run.start[4])/(run.end-run.start[4]);
+        cursor.setAttribute("visibility",x<0||x>640?"hidden":"visible");
+        cursor.setAttribute("transform","translate("+x+",0)");
+      };
+      this.querySelectorAll<HTMLButtonElement>("button[data-time]").forEach(button=>{
+        button.onclick=()=>{
+          video.currentTime=run.lead+Number(button.dataset.time);
+          if(button.hasAttribute("data-peak")){
+            video.pause();
+            video.scrollIntoView({block:"center"});
+          }else{video.play().catch(()=>draw());}
+          draw();
+        };
+      });
+      select.onchange=()=>video.playbackRate=Number(select.value);
+      video.onratechange=()=>{select.value=String(video.playbackRate);};
+      video.ontimeupdate=video.onseeked=video.onloadedmetadata=draw;
+      // Astro may adopt a video parsed in an inert document during navigation.
+      if (!video.currentSrc || video.error) video.load();
+      draw();
+    }
+    disconnectedCallback(){this.querySelector("video")?.pause();}
+  });
+}
+</script>
+<style>
+.arm{color:#193039;max-width:850px;margin-top:1.6rem}.caption{font-size:.85rem;color:#09655c;font-weight:650}
+h1,h2{text-wrap:balance;line-height:1.35;font-weight:700;letter-spacing:-.025em}h1{font-size:clamp(1.65rem,3.2vw,2.5rem);margin:12px 0}
+h2{font-size:1.35rem;margin:2rem 0 .65rem}p{margin:.65rem 0;line-height:1.8}
+a,[data-peak]{color:#00685d;text-decoration:underline;text-underline-offset:4px}a:hover,button:hover{color:#9a421a}.course{font-size:.86rem}
+arm-run{display:block}.screen{display:grid;grid-template-columns:minmax(0,1fr) 224px;background:#10232d;color:white;border-radius:14px;overflow:hidden;margin-top:1.5rem}
+video{display:block;width:100%;height:auto;align-self:center}.readings{padding:22px;align-self:center;font-variant-numeric:tabular-nums}
+.readings p{font-size:.84rem;color:#b6d7d9}.readings strong{display:block;color:#fff;font-size:1.5rem}
+dl div{margin:14px 0}dt,small{font-size:.8rem}dt,small{line-height:1.5}.readings small,dt{color:#bdced4}dd{font-size:1.25rem;font-weight:560}
+.seek,.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:15px 0;font-size:.86rem}
+select{border:1px solid #a5bab8;padding:5px;border-radius:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{flex:auto;padding:10px 9px;font-size:.83rem;border:1px solid #c4d3d4;border-radius:7px;min-height:42px}
+b{margin-right:.4rem;font-size:.75rem;opacity:.8}nav [aria-current=true]{background:#0b6259;color:white;border-color:#0b6259}
+figure{padding:14px 15px;background:#f3f7f6;border-radius:10px}figcaption,[data-peak]{font-size:.83rem}
+svg{width:100%;margin:12px 0;fill:#405763;font-size:13px}.links{justify-content:flex-start;gap:22px;font-size:1rem;margin:20px 0 30px}
+@media(max-width:760px){.screen{display:block}.readings{padding:12px 15px}.readings p{display:flex;gap:10px;margin:0;align-items:baseline}.readings strong{font-size:1rem}dl{display:flex;flex-wrap:wrap;gap:7px 12px;justify-content:space-between}dl div{margin:6px 0}dd{font-size:.87rem}dt,.readings small{font-size:.72rem}.arm{margin:0}svg{font-size:15px}.links{gap:14px}}
+</style>

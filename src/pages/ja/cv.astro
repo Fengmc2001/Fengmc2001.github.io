@@ -13,12 +13,7 @@ import TimeLineElement from "../../components/cv/TimeLine.astro";
     <div class="text-3xl w-full font-bold">プロフィール</div>
   </div>
 
-  <div class="mb-10 text-justify">
-    東京理科大学 工学部 情報工学科に在籍する学部生です。
-    AI・機械学習、生物統計学、因果推論、リアルワールドデータ解析、統計モデリング、再現可能なデータ解析に関心があります。
-    情報工学、統計学、プログラミング、学術的文章作成を組み合わせて学習しています。
-    現在は東京を拠点としています。
-  </div>
+  <div class="mb-10 leading-relaxed">東京理科大学 工学部 情報工学科に在籍しています。卒業研究では、視覚言語モデルにおける多言語の忘却を評価しています。授業や課外のプロジェクトでは、Python でロボットの動作を検証し、R で生存時間データを分析しました。</div>
 
   <div class="mb-5">
     <div class="text-3xl w-full font-bold">学歴</div>
@@ -87,11 +82,18 @@ import TimeLineElement from "../../components/cv/TimeLine.astro";
     <li>2023年4月：文部科学省 外国人留学生学習奨励費</li>
   </ul>
 
+  <section class="mb-10" id="courses">
+    <h2 class="text-3xl font-bold mb-5">学外での学習</h2>
+    <p class="leading-relaxed">2026年11月　東京大学大学院工学系研究科 松尾・岩澤研究室 主催公開講座「Physical AI 応用編1（2026 Summer）」修了</p>
+    <a class="link underline-offset-4" href="/ja/physical-ai/">最終課題の動画と実装 →</a>
+  </section>
+
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">資格・スコア</div>
+    <h2 class="text-3xl w-full font-bold scroll-mt-20" id="certifications">資格・スコア</h2>
   </div>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
+    <li>2026年10月　<a class="link underline-offset-4" href="https://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Certified Solutions Architect – Associate</a></li>
     <li>2026年3月：SAS Certified Specialist: Base Programming Using SAS 9.4</li>
     <li>2025年12月：統計検定 準1級、93/100</li>
     <li>2025年10月：統計検定 2級、77/100</li>

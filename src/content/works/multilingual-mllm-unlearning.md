@@ -1,25 +1,20 @@
 ---
 title:
-  en: "Multilingual MLLM Unlearning"
-  ja: "多言語 MLLM における忘却研究"
-  zh: "多语言 MLLM 忘却研究"
-summaryTitle:
-  en: "Multilingual MLLM Unlearning"
-  ja: "多言語 MLLM における忘却研究"
-  zh: "多语言 MLLM 忘却研究"
+  en: "Does unlearning carry over to another language or photo?"
+  ja: "質問の言語や写真を替えると、忘却の効果はどう変わるか"
+  zh: "更换提问语言或照片后，遗忘效果还在吗？"
 description:
-  en: "Undergraduate research on cross-lingual consistency in unlearning for large multimodal models, with interest in trustworthy AI and model behavior analysis."
-  ja: "大規模マルチモーダルモデルにおける忘却の多言語一貫性に関する卒業研究。信頼できる AI とモデル挙動分析に関心があります。"
-  zh: "围绕大规模多模态模型中忘却行为的跨语言一致性展开的本科毕业研究，关注可信 AI 与模型行为分析。"
-summary:
-  en: "Undergraduate research on cross-lingual consistency and trustworthy forgetting behavior in large multimodal models."
-  ja: "大規模マルチモーダルモデルにおける忘却挙動の多言語一貫性と信頼性に関する卒業研究。"
-  zh: "围绕大规模多模态模型中跨语言一致性与可信遗忘行为展开的本科毕业研究。"
-section: "research"
-badge: "AI"
+  en: "In my undergraduate research I compare changes in a vision-language model’s answers across inputs. Explore the evaluation on synthetic data, with paired outcomes and subject-level intervals."
+  ja: "卒業研究では、視覚言語モデルの回答の変化を入力ごとに比較しています。公開版では合成データで、正誤の入れ替わりと人物単位の区間推定を確認できます。"
+  zh: "我的毕业研究关注输入变化对视觉语言模型遗忘效果的影响。公开版用合成数据展示正误变化和按人物重采样的区间估计。"
+section: research
+badge: VLM
 heroImage: "/analysis.svg"
-projectUrl: "/blog/graduation-research"
+projectUrl:
+  en: "/multilingual-vlm-unlearning-thesis-public/?lang=en"
+  ja: "/multilingual-vlm-unlearning-thesis-public/"
+  zh: "/multilingual-vlm-unlearning-thesis-public/?lang=en"
 pubDate: "2026-05-08"
-order: 10
+order: 2
 featured: true
 ---

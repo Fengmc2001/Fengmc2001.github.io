@@ -1,10 +1,11 @@
 ---
+import PortfolioIntro from "../components/PortfolioIntro.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCard from "../components/HorizontalCard.astro";
 import TimelineCurve from "../components/TimelineCurve.astro";
 import { getCollection } from "astro:content";
 import createSlug from "../lib/createSlug";
-import { featuredWorks, projectRoutes, workCard } from "../lib/works";
+import { featuredWorks, workCard } from "../lib/works";
 import { isPublicNote, notesForLocale } from "../lib/blogFilters";
 
 const posts = notesForLocale(await getCollection("blog"), "en")
@@ -13,7 +14,7 @@ const posts = notesForLocale(await getCollection("blog"), "en")
 const works = await getCollection("works");
 
 const last_posts = posts.slice(0, 3);
-const selectedWorks = featuredWorks(works, "en");
+const selectedWorks = featuredWorks(works, "en").filter(w => ['multilingual-mllm-unlearning', 'rotterdam-chemo-rfs', 'interview-practice'].includes(w.slug));
 
 const timelineItems = [
   {
@@ -35,44 +36,8 @@ const timelineItems = [
 ];
 ---
 
-<BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5 pt-4">
-    <div class="text-3xl py-1 font-medium text-base-content/70 mb-3">I'm</div>
-    <div class="text-[5rem] leading-none font-extrabold tracking-tight mb-6">Ziyin Wu</div>
-    <div class="text-3xl py-3 font-bold">
-      Information Engineering undergraduate interested in AI,<br />
-      biostatistics, and data science
-    </div>
-    <div class="py-2 space-y-4 text-lg leading-relaxed">
-      <p>
-        I am an undergraduate student in the Department of Information Engineering at Tokyo University of Science.
-      </p>
-      <p>
-        My interests center on AI and machine learning, with additional focus on biostatistics, causal inference, real-world data analysis, and reproducible scientific computing.
-      </p>
-      <p>
-        My current undergraduate research examines multilingual consistency in unlearning for large multimodal models.
-      </p>
-      <p>
-        This website collects my academic profile, selected projects, research notes, and CV.
-      </p>
-    </div>
-    <div class="mt-8">
-      <a class="btn" href="/projects">View works</a>
-      <a href="/cv" class="btn btn-outline ml-5">View CV</a>
-    </div>
-  </div>
-
-  <TimelineCurve
-    title="歩み"
-    quote="Youth fades; learning is hard-won."
-    items={timelineItems}
-  />
-
-  <div>
-    <div class="text-3xl w-full font-bold mb-2">Selected works</div>
-  </div>
-
+<BaseLayout sideBarActiveItemID="home" title="Ziyin Wu | Vision-language models, robotics and biostatistics" lang="en" description="I study Information Engineering at Tokyo University of Science. My undergraduate work looks at multilingual unlearning in vision-language models. I also build robot simulations in Python and analyze time-to-event data in R." showParticles={false} image="/physical-ai/stack.jpg">
+  <PortfolioIntro lang="en" />
   {
     selectedWorks.map((work) => {
       const card = workCard(work, "en", { useSummary: true });
@@ -112,4 +77,9 @@ const timelineItems = [
       </>
     ))
   }
+  <TimelineCurve
+    title="Timeline"
+    quote="少年易老学难成"
+    items={timelineItems}
+  />
 </BaseLayout>

@@ -14,15 +14,15 @@ export const projectRoutes: Record<Locale, string> = {
 
 export const workSectionTitles: Record<Locale, Record<WorkSection, string>> = {
   en: {
-    research: "Research and analysis",
+    research: "Research and projects",
     writing: "Writing and notes",
   },
   ja: {
-    research: "研究と解析",
+    research: "研究・開発",
     writing: "文章作成とノート",
   },
   zh: {
-    research: "研究与数据分析",
+    research: "研究与开发",
     writing: "写作与笔记",
   },
 };
@@ -36,7 +36,11 @@ export const visibleWorks = (works: WorkEntry[], locale: Locale) =>
       // Featured items always sort first
       if (a.data.featured && !b.data.featured) return -1;
       if (!a.data.featured && b.data.featured) return 1;
-      // Within same featured status, sort by pubDate descending
+      if (a.data.featured && b.data.featured) {
+        const rank = (a.data.order ?? 999) - (b.data.order ?? 999);
+        if (rank !== 0) return rank;
+      }
+      // For other entries keep the most recent first.
       const diff = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
       if (diff !== 0) return diff;
       return (a.data.order ?? 0) - (b.data.order ?? 0);

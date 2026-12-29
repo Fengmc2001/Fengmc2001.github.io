@@ -15,5 +15,6 @@ projectUrl:
   ja: "/ja/blog/rotterdam-chemo-rfs"
   zh: "/zh/blog/rotterdam-chemo-rfs-zh"
 pubDate: "2026-09-05"
+order: 3
 featured: true
 ---

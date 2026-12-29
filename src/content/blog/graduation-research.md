@@ -7,7 +7,9 @@ badge: "Trustworthy AI"
 tags: ["machine-unlearning", "mllm", "trustworthy-ai", "multilingual", "nlp", "evaluation"]
 ---
 
-> 本ページは学習・調査の整理用ノートであり、進行中の実験設計や未公開の評価結果には触れない。今後随時更新する予定。
+> [評価方法を合成データで試す](https://fengmc2001.github.io/multilingual-vlm-unlearning-thesis-public/) · [日本語と英語の解説・コード](https://github.com/Fengmc2001/multilingual-vlm-unlearning-thesis-public)
+>
+> 以下は研究を始めた頃の学習ノートです。上のデモでは架空の正誤データを使い、写真や言語ごとの比較方法を説明しています。
 
 ## 1. 概要
 
