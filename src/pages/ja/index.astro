@@ -5,8 +5,8 @@ import HorizontalCard from "../../components/HorizontalCard.astro";
 import TimelineCurve from "../../components/TimelineCurve.astro";
 import { getCollection } from "astro:content";
 import createSlug from "../../lib/createSlug";
+import Credentials from "../../components/Credentials.astro";
 import ProjectEntry from "../../components/ProjectEntry.astro";
-import { featuredWorks } from "../../lib/works";
 import { isPublicNote, notesForLocale } from "../../lib/blogFilters";
 
 const posts = notesForLocale(await getCollection("blog"), "ja")
@@ -14,39 +14,35 @@ const posts = notesForLocale(await getCollection("blog"), "ja")
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const works = await getCollection("works");
 const lastPosts = posts.slice(0, 3);
-const selectedWorks = featuredWorks(works, "ja").filter(w => ['multilingual-mllm-unlearning', 'rotterdam-chemo-rfs', 'interview-practice'].includes(w.slug));
+const picked = ["physical-ai", "multilingual-mllm-unlearning", "handwriting-layout", "rotterdam-chemo-rfs", "interview-practice"];
+const selectedWorks = picked.flatMap((slug) => works.filter((work) => work.slug === slug));
 
 // 仅当某篇 blog 标题/描述需要在主页 Latest notes 用本地化版本展示时，
 // 才往这里加条目。绝大多数情况留空，回退到文章 frontmatter。
 const noteCopy: Record<string, { title: string; description: string; badge?: string }> = {};
 
 const timelineItems = [
-  {
-    date: "2020",
-    title: "高校卒業",
-  },
-  {
-    date: "2022",
-    title: "来日",
-  },
-  {
-    date: "2023",
-    title: "入学",
-  },
-  {
-    date: "2026年5月9日",
-    title: "ホームページ開設",
-  },
+  { date: "2020年", title: "高校を卒業" },
+  { date: "2022年", title: "来日" },
+  { date: "2023年", title: "東京理科大学に入学" },
+  { date: "2026年5月9日", title: "このサイトを開設" },
+  { date: "2027年4月", title: "東京大学大学院 入学予定" },
 ];
 ---
 
-<BaseLayout sideBarActiveItemID="home" title="呉 子吟 | 視覚言語モデル・ロボット・生物統計" lang="ja" description="東京理科大学 工学部 情報工学科に在籍しています。卒業研究では、視覚言語モデルにおける多言語の忘却を評価しています。授業や課外のプロジェクトでは、Python でロボットの動作を検証し、R で生存時間データを分析しました。" showParticles={false} image="/physical-ai/stack.jpg">
+<BaseLayout sideBarActiveItemID="home" title="呉 子吟 | 視覚言語モデル・ロボット・生物統計" lang="ja" description="呉 子吟（東京理科大学 工学部 情報工学科）のポートフォリオです。視覚言語モデル（VLM）の忘却を調べる卒業研究と、ロボットアームのシミュレーション、手書き文字の組版、生存時間解析などを載せています。" image="/physical-ai/stack.jpg">
   <PortfolioIntro lang="ja" />
-  {selectedWorks.map((work) => <ProjectEntry work={work} locale="ja" />)}
+  <TimelineCurve title="歩み" quote="少年老い易く学成り難し" items={timelineItems} />
 
-  <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">研究ノート</div>
-  </div>
+  <section>
+    <h2 class="text-3xl font-bold mb-2">主な研究・制作</h2>
+    {selectedWorks.map((work) => <ProjectEntry work={work} locale="ja" />)}
+    <a class="text-link inline-flex items-center min-h-11 mt-2" href="/ja/projects/">すべてのプロジェクト →</a>
+  </section>
+
+  <Credentials lang="ja" />
+
+  <h2 class="text-3xl font-bold mb-3 mt-14">学習ノート</h2>
 
   {
     lastPosts.map((post) => {
@@ -71,9 +67,4 @@ const timelineItems = [
       );
     })
   }
-  <TimelineCurve
-    title="歩み"
-    quote="少年老い易く学成り難し"
-    items={timelineItems}
-  />
 </BaseLayout>

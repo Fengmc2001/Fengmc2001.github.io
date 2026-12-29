@@ -1,12 +1,12 @@
 ---
 title:
-  en: "Applying a monthly deduction across multiple claims"
-  ja: "申請が複数あっても、月ごとの控除は一度だけ"
-  zh: "多张申报单，月度扣减只计算一次"
+  en: "One deduction a month, however many claims"
+  ja: "申請が何件あっても、控除は月に一度"
+  zh: "一个月不管交几张单，只扣一次"
 description:
-  en: "What happens to the amount due if an approved claim is voided? The example runs the same settlement logic as the app, with fictional records and no database."
-  ja: "一度承認した明細を取り消すと、支払額はどう変わるか。架空の申請を使って、実際のシステムと同じ精算処理をデータベースなしで試せます。"
-  zh: "审批通过的明细作废后，结算金额如何变化？用虚构记录运行系统的实际结算函数，无需连接数据库。"
+  en: "A system for submitting, approving and totaling staff pay claims. The example uses fictional records to show how the amount due changes when an approved claim is voided."
+  ja: "スタッフの給与申請を承認し、月ごとに集計するシステムです。承認を取り消すと支払額がどう変わるかを、架空のデータで試せます。"
+  zh: "员工工资的申报、审批和月度汇总系统。示例用虚构数据演示：一张已批准的单子作废后，应付金额会怎么变。"
 section: research
 badge: "TypeScript · SQLite"
 projectUrl:
@@ -14,6 +14,6 @@ projectUrl:
   en: "https://github.com/Fengmc2001/tabito-payroll-system/blob/main/README.en.md"
   zh: "https://github.com/Fengmc2001/tabito-payroll-system/blob/main/README.zh.md"
 pubDate: "2026-08-29"
-order: 6
+order: 7
 featured: true
 ---

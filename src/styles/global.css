@@ -1,4 +1,51 @@
+
 @import "katex/dist/katex.min.css";
+
+/* Black, white and light grey. Colour is reserved for data in charts. */
+:root {
+    --ink: #000;
+    --muted: #595959;
+    --line: #e3e3e3;
+    --panel: #f4f4f4;
+}
+
+::selection {
+    background: #1a1919;
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* Small filled label beside a title, and the underlined text link used across pages. */
+.tag {
+    display: inline-block;
+    vertical-align: 0.16em;
+    margin-inline: 0.45rem 0;
+    padding: 0.08rem 0.6rem;
+    background: #1a1919;
+    color: #fff;
+    border-radius: 2px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.text-link {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+}
+
+.text-link:hover {
+    text-decoration-thickness: 2px;
+}
 
 .time-line-container>div:last-child .education__time>.education__line {
     display: none;
@@ -6,4 +53,12 @@
 /* Fix for double LaTeX rendering (hiding MathML) */
 .katex-mathml {
     display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

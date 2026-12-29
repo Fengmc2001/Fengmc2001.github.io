@@ -5,13 +5,14 @@ import { workCard, type Locale } from "../lib/works";
 interface Props {
   work: CollectionEntry<"works">;
   locale: Locale;
+  heading?: "h2" | "h3";
 }
-const { work, locale } = Astro.props;
+const { work, locale, heading: Heading = "h3" } = Astro.props;
 const card = workCard(work, locale);
 const labels = {
   ja: { replay: "動作を再生", compare: "比較する", practice: "練習する", read: "記事を読む", inspect: "実装を見る", watch: "字幕付きで見る", code: "コード", sample: "合成データ", validation: "検証用の800枚", example: "架空の精算例", source: "計算例", change: "承認後の支払額", void: "取消後" },
   en: { replay: "Replay the run", compare: "Compare", practice: "Try it", read: "Read the notes", inspect: "View on GitHub", watch: "Watch with subtitles", code: "Code", sample: "Synthetic data", validation: "800 validation images", example: "Fictional amounts", source: "Worked example", change: "After approval", void: "After voiding" },
-  zh: { replay: "查看录像", compare: "切换对比", practice: "开始练习", read: "阅读笔记", inspect: "查看实现", watch: "观看短片", code: "代码", sample: "合成数据", validation: "800 张验证图像", example: "虚构结算示例", source: "运行示例", change: "批准后应付", void: "撤销后" },
+  zh: { replay: "查看录像", compare: "切换对比", practice: "开始练习", read: "阅读笔记", inspect: "查看实现", watch: "观看短片", code: "代码", sample: "合成数据", validation: "800 张验证图像", example: "虚构结算示例", source: "运行示例", change: "批准后应付", void: "作废后" },
 }[locale];
 
 type Action = "replay" | "compare" | "practice" | "read" | "inspect" | "watch";
@@ -22,10 +23,12 @@ interface Links {
   more?: string;
   example?: string;
 }
+const yen = (n: string) => locale === "zh" ? n + " 日元" : "¥" + n;
 const prefix = locale === "en" ? "" : "/" + locale;
 const projects: Record<string, Links> = {
   "physical-ai": { action: "replay", repo: "vla-trial-physical-ai-2026" },
   "multilingual-mllm-unlearning": { action: "compare", repo: "multilingual-vlm-unlearning-thesis-public", preview: "vlm" },
+  "handwriting-layout": { action: "compare" },
   "rotterdam-chemo-rfs": {
     action: locale === "zh" ? "read" : "compare", repo: "rotterdam-chemo-rfs",
     more: locale === "zh" ? undefined : (locale === "ja" ? "/ja/blog/rotterdam-chemo-rfs/" : "/blog/rotterdam-chemo-rfs-en/"),
@@ -46,70 +49,68 @@ const links = projects[work.slug] ?? { action: "read" };
 const codeUrl = links.repo && "https://github.com/Fengmc2001/" + links.repo
   + (links.example ? "/blob/main/" + links.example : "");
 const preview = links.preview ? "/project-previews/" + links.preview + "-" + (locale === "en" ? "en" : "ja") + ".png" : card.img;
-const isOtherSite = !card.url.startsWith(prefix + "/blog/") && !card.url.startsWith(prefix + "/physical-ai/");
+const isOtherSite = !["/blog/", "/physical-ai/", "/handwriting-layout/"].some((path) => card.url.startsWith(prefix + path));
 const table = work.slug === "small-data-building-classification"
   ? { title: labels.validation, rows: [["SVM", "75.38%"], ["Stack", "74.75%"]] }
   : work.slug === "score-search"
-    ? { title: locale === "ja" ? "架空の成績表・第1回" : locale === "en" ? "Round 1 · Fictional data" : "虚构成绩 · 第一次", rows: [["S01", "32 + NULL → NULL"], ["S02", "32 + 0 → 32"]] }
+    ? { title: locale === "ja" ? "架空の成績表・第1回" : locale === "en" ? "Session 1 · Fictional data" : "虚构成绩 · 第一次", rows: [["S01", "32 + NULL → NULL"], ["S02", "32 + 0 → 32"]] }
   : work.slug === "tabito-payroll-system"
-    ? { title: labels.example, rows: [[labels.change, "¥13,500"], [labels.void, "¥1,500"]] }
+    ? { title: labels.example, rows: [[labels.change, yen("13,500")], [labels.void, yen("1,500")]] }
     : null;
 ---
 <article class="work" data-work={work.slug}>
   {preview ? (
-    <figure class:list={[{ demo: !!links.preview, audio: links.preview === "voice", photo: ["physical-ai", "ai-video-workflow"].includes(work.slug) }]}>
+    <figure class:list={[{ demo: !!links.preview, photo: work.slug === "ai-video-workflow" || work.slug === "physical-ai" }]}>
       <img src={preview} alt="" loading="lazy" decoding="async" />
       {links.preview === "vlm" && <figcaption>{labels.sample}</figcaption>}
     </figure>
-  ) : table ? (
+  ) : table && (
     <div class="numbers">
       <span>{table.title}</span>
       <dl>
         {table.rows.map(([label, amount]) => <div><dt>{label}</dt><dd>{amount}</dd></div>)}
       </dl>
     </div>
-  ) : <div class="small" aria-hidden="true">{card.badge}</div>}
+  )}
   <div class="copy">
-    <div class="topic">{card.badge}</div>
-    <h2>{card.title}</h2>
+    <Heading>{card.title}<span class="tag">{card.badge}</span></Heading>
     <p>{card.desc}</p>
     <div class="actions">
-      <a class="launch" href={card.url} data-astro-reload={isOtherSite} aria-label={labels[links.action] + " · " + card.title}>{labels[links.action]} →</a>
-      {links.more && <a href={links.more}>{labels.read}</a>}
-      {codeUrl && <a href={codeUrl} data-astro-reload>{work.slug === "tabito-payroll-system" ? labels.source : labels.code} ↗</a>}
+      <a class="launch text-link" href={card.url} data-astro-reload={isOtherSite} aria-label={labels[links.action] + " · " + card.title}>{labels[links.action]} →</a>
+      {links.more && <a class="text-link" href={links.more}>{labels.read}</a>}
+      {codeUrl && <a class="text-link" href={codeUrl} data-astro-reload>{work.slug === "tabito-payroll-system" ? labels.source : labels.code} ↗</a>}
     </div>
   </div>
 </article>
 <style>
-  .work{position:relative;display:grid;grid-template-columns:minmax(164px,30%) minmax(0,1fr);align-items:center;gap:26px;padding:22px 0;border-top:1px solid #dce5e5;color:#172f36;max-width:850px}
+  .work{position:relative;display:grid;grid-template-columns:13rem minmax(0,1fr);align-items:center;gap:1rem;padding:1.5rem 1rem;background:#fff;max-width:852px}
+  .work:not(:last-child){border-bottom:1px solid var(--line)}
   .copy{min-width:0}
-  .topic,.numbers span,figcaption{color:#48666c;font-weight:630;font-size:.78rem;line-height:1.45}
-  h2{font-size:1.26rem;font-weight:700;margin:.3rem 0 .45rem;line-height:1.4;letter-spacing:-.02em;text-wrap:pretty}
-  p{font-size:.95rem;line-height:1.72;text-wrap:pretty}
-  .actions{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin-top:10px}
-  a{color:#00605b;font-weight:650;font-size:.88rem;text-underline-offset:.24em}
-  a:hover,.work:has(.launch:hover) h2{text-decoration:underline}
-  .launch::before{content:"";position:absolute;inset:0}
-  .launch:focus-visible::before{outline:2px solid #00605b;border-radius:8px}
+  h2,h3{font-size:1.25rem;font-weight:700;line-height:1.45;text-wrap:pretty}
+  p{line-height:1.7;margin-top:.3rem;text-wrap:pretty}
+  .actions{display:flex;flex-wrap:wrap;gap:0 1.35rem;margin-top:.25rem}
+  .actions a{display:inline-flex;align-items:center;min-height:2.75rem;font-size:.9375rem}
+  .launch::before{content:"";position:absolute;inset:0;border-radius:8px}
+  .launch:focus-visible{outline:none}
+  .launch:focus-visible::before{outline:2px solid #000;outline-offset:-2px}
+  .work:has(.launch:hover) :is(h2,h3){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+  .work:has(.launch:hover) .tag{text-decoration:none}
   .actions a:not(.launch){position:relative}
-  figure{margin:0;min-width:0;align-self:center}
-  img{width:100%;max-height:169px;aspect-ratio:1.68;object-fit:contain;display:block;border-radius:9px}
-  .photo img{object-fit:cover;object-position:50% 54%}
-  .demo img{aspect-ratio:auto;height:auto;border:1px solid #d8e2df;border-radius:6px}
-  .audio img{aspect-ratio:1.86;object-position:top;object-fit:cover}
-  figcaption{margin-top:5px;text-align:center;font-size:.72rem}
-  .small,.numbers{border-radius:9px;background:#eff5f3;padding:18px 15px;font-variant-numeric:tabular-nums}
-  .numbers dl>div{display:flex;justify-content:space-between;gap:6px;align-items:baseline;border-top:1px solid #d6e2dc;margin-top:7px;padding-top:6px;font-size:.82rem}
-  dd{font-weight:650;color:#095854;font-size:1rem}
-  [data-work='score-search'] dd{font-size:.86rem}
-  @media(max-width:720px){
-    .work{display:block;padding:22px 0}
-    figure,.numbers{max-width:385px;margin:0 0 14px}
-    img{max-height:200px;object-position:left}
-    .demo img{max-height:none}
-    h2{font-size:1.18rem}
-    .small{display:none}
-    .actions{gap:1.3rem}
-    .actions a{padding:6px 0}
+  figure{margin:0;min-width:0}
+  img{width:100%;max-height:10rem;object-fit:contain;display:block;border-radius:8px}
+  .photo img{aspect-ratio:16/9;object-fit:cover;object-position:50% 54%}
+  .demo img{max-height:9rem;object-fit:cover;object-position:top left}
+  figcaption{margin-top:.35rem;text-align:center;font-size:.8125rem;color:var(--muted)}
+  .numbers{border-radius:8px;background:var(--panel);padding:1rem;font-variant-numeric:tabular-nums}
+  .numbers span{display:block;font-size:.8125rem;line-height:1.45;color:var(--muted)}
+  .numbers dl>div{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;margin-top:.45rem;font-size:.875rem}
+  dd{font-weight:700;font-size:1.0625rem}
+  [data-work='score-search'] dd{font-size:.9375rem}
+  @media(max-width:767px){
+    .work{display:block;padding:1.6rem 0}
+    figure,.numbers{margin-bottom:1rem}
+    .numbers{max-width:22rem}
+    img,.demo img{max-height:15rem}
+    figcaption{text-align:left}
   }
 </style>

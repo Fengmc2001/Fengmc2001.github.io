@@ -26,7 +26,7 @@ const backLabels = { en: "Back to Notes", ja: "ノートに戻る", zh: "返回�
     <BaseHead title={title} description={description} image={image} ogType={ogType} />
     {TRANSITION_API && <ViewTransitions />}
   </head>
-  <body class="bg-[#f8fafc] text-slate-900 font-sans antialiased min-h-screen selection:bg-slate-200">
+  <body class="bg-[#fafafa] text-black font-sans antialiased min-h-screen selection:bg-slate-200">
     <div class="max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row items-start justify-center gap-8 relative pt-6 sm:pt-12 pb-20">
         
@@ -38,7 +38,7 @@ const backLabels = { en: "Back to Notes", ja: "ノートに戻る", zh: "返回�
         <!-- Middle: Content Area -->
         <main class="w-full max-w-[840px] shrink-0 bg-white shadow-[0_2px_12px_-4px_rgba(0,0,0,0.05)] border border-slate-200/60 rounded-2xl p-6 sm:p-10 lg:p-14 relative z-10">
           <div class="lg:hidden mb-8 border-b border-slate-100 pb-4 flex items-center justify-between gap-3">
-            <a href={blogHome} class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
+            <a href={blogHome} class="inline-flex items-center min-h-11 gap-2 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
               </svg>
@@ -48,7 +48,7 @@ const backLabels = { en: "Back to Notes", ja: "ノートに戻る", zh: "返回�
               type="button"
               data-translate-cycle
               aria-label="Translate (EN / JP / CN)"
-              class="inline-flex items-center gap-1.5 px-3 h-8 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:border-slate-400 hover:text-slate-900 transition-colors"
+              class="inline-flex items-center gap-1.5 px-3 h-11 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:border-slate-400 hover:text-slate-900 transition-colors"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-3.5 h-3.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m10.5 21 5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 0 1 6-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 0 1-3.827-5.802" />
@@ -163,7 +163,7 @@ const backLabels = { en: "Back to Notes", ja: "ノートに戻る", zh: "返回�
     <style is:global>
       /* Code blocks and syntax highlighting */
       .prose pre {
-        background-color: #0f172a !important; /* slate-900 */
+        background-color: #1a1919 !important;
         color: #f8fafc !important; /* slate-50 */
         border-radius: 0.75rem;
         padding: 1.25rem 1.5rem;
@@ -192,10 +192,10 @@ const backLabels = { en: "Back to Notes", ja: "ノートに戻る", zh: "返回�
       /* Blockquotes */
       .prose blockquote {
         border-left-width: 4px;
-        border-left-color: #cbd5e1; /* slate-300 */
-        font-style: italic;
-        color: #475569; /* slate-600 */
-        background-color: #f8fafc; /* slate-50 */
+        border-left-color: #1a1919;
+        font-style: normal;
+        color: #333;
+        background-color: #f4f4f4;
         padding: 0.75rem 1.25rem;
         margin-left: 0;
         margin-right: 0;
@@ -238,12 +238,12 @@ const backLabels = { en: "Back to Notes", ja: "ノートに戻る", zh: "返回�
       
       /* Typography tweaks */
       .prose {
-        font-size: 0.9375rem;
+        font-size: 1rem;
         line-height: 1.8;
-        color: #334155;
+        color: #1a1a1a;
       }
       .prose h1, .prose h2, .prose h3, .prose h4 {
-        color: #0f172a;
+        color: #000;
         scroll-margin-top: 6rem;
       }
       .prose h1 { font-size: 2.25em; margin-top: 0; margin-bottom: 0.888em; line-height: 1.111; }
@@ -264,13 +264,13 @@ const backLabels = { en: "Back to Notes", ja: "ノートに戻る", zh: "返回�
       
       /* Link colors */
       .prose a {
-        color: #2563eb; /* blue-600 */
-        text-decoration: none;
-        border-bottom: 1px solid transparent;
-        transition: border-color 0.2s ease;
+        color: #000;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.28em;
       }
       .prose a:hover {
-        border-color: #2563eb;
+        text-decoration-thickness: 2px;
       }
 
       /* Keep article body images readable without dominating the page */
@@ -296,6 +296,18 @@ const backLabels = { en: "Back to Notes", ja: "ノートに戻る", zh: "返回�
           max-width: 100%;
           max-height: none;
         }
+      }
+
+      /* Long DOIs and URLs must not widen the page */
+      .prose-content a {
+        overflow-wrap: anywhere;
+      }
+
+      /* Wide tables scroll inside the article on phones */
+      .prose-content table {
+        display: block;
+        overflow-x: auto;
+        font-variant-numeric: tabular-nums;
       }
 
       /* KaTeX formulas overflow handling */

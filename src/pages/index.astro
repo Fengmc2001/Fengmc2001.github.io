@@ -5,8 +5,8 @@ import HorizontalCard from "../components/HorizontalCard.astro";
 import TimelineCurve from "../components/TimelineCurve.astro";
 import { getCollection } from "astro:content";
 import createSlug from "../lib/createSlug";
+import Credentials from "../components/Credentials.astro";
 import ProjectEntry from "../components/ProjectEntry.astro";
-import { featuredWorks } from "../lib/works";
 import { isPublicNote, notesForLocale } from "../lib/blogFilters";
 
 const posts = notesForLocale(await getCollection("blog"), "en")
@@ -15,43 +15,51 @@ const posts = notesForLocale(await getCollection("blog"), "en")
 const works = await getCollection("works");
 
 const last_posts = posts.slice(0, 3);
-const selectedWorks = featuredWorks(works, "en").filter(w => ['multilingual-mllm-unlearning', 'rotterdam-chemo-rfs', 'interview-practice'].includes(w.slug));
+const picked = ["physical-ai", "multilingual-mllm-unlearning", "handwriting-layout", "rotterdam-chemo-rfs", "interview-practice"];
+const selectedWorks = picked.flatMap((slug) => works.filter((work) => work.slug === slug));
+
+// "Latest notes" 里只有日文版的笔记，在这里给出英文标题和说明。
+const noteCopy: Record<string, { title: string; description: string }> = {
+  "graduation-research": {
+    title: "Research note: evaluating unlearning in several languages",
+    description: "Background on unlearning in vision-language models and the four things I look at when evaluating it. In Japanese.",
+  },
+  "research-proposal": {
+    title: "Study notes on biostatistics and causal inference",
+    description: "What I have learned so far about estimating causal effects from observational data: target trial emulation, time-varying treatment, grace periods and clone-censor-weight. In Japanese.",
+  },
+};
 
 const timelineItems = [
-  {
-    date: "2020",
-    title: "High School Graduation",
-  },
-  {
-    date: "2022",
-    title: "Arrival in Japan",
-  },
-  {
-    date: "2023",
-    title: "TUS Enrollment",
-  },
-  {
-    date: "May 9, 2026",
-    title: "Homepage Launch",
-  },
+  { date: "2020", title: "Finished high school" },
+  { date: "2022", title: "Moved to Japan" },
+  { date: "2023", title: "Entered Tokyo University of Science" },
+  { date: "May 9, 2026", title: "Launched this site" },
+  { date: "April 2027", title: "Expected to enter the University of Tokyo" },
 ];
 ---
 
-<BaseLayout sideBarActiveItemID="home" title="Ziyin Wu | Vision-language models, robotics and biostatistics" lang="en" description="I study Information Engineering at Tokyo University of Science. My undergraduate work looks at multilingual unlearning in vision-language models. I also build robot simulations in Python and analyze time-to-event data in R." showParticles={false} image="/physical-ai/stack.jpg">
+<BaseLayout sideBarActiveItemID="home" title="Ziyin Wu | Vision-language models, robotics and biostatistics" lang="en" description="Ziyin Wu studies Information and Computer Technology at Tokyo University of Science and researches unlearning in vision-language models. Projects include a simulated robot arm, handwriting layout and survival analysis." image="/physical-ai/stack.jpg">
   <PortfolioIntro lang="en" />
-  {selectedWorks.map((work) => <ProjectEntry work={work} locale="en" />)}
+  <TimelineCurve title="Timeline" quote="Youth fades; learning is hard-won." items={timelineItems} />
 
-  <div>
-    <div class="text-2xl w-full font-bold mb-4 mt-8">Latest notes</div>
-  </div>
+  <section>
+    <h2 class="text-3xl font-bold mb-2">Selected work</h2>
+    {selectedWorks.map((work) => <ProjectEntry work={work} locale="en" />)}
+    <a class="text-link inline-flex items-center min-h-11 mt-2" href="/projects/">All projects →</a>
+  </section>
+
+  <Credentials lang="en" />
+
+  <h2 class="text-3xl font-bold mb-3 mt-14">Latest notes</h2>
 
   {
     last_posts.map((post) => (
       <>
         <HorizontalCard
-          title={post.data.title}
+          title={noteCopy[post.slug]?.title ?? post.data.title}
           img={post.data.heroImage}
-          desc={post.data.description}
+          desc={noteCopy[post.slug]?.description ?? post.data.description}
           url={"/blog/" + createSlug(post.data.title, post.slug)}
           target="_self"
           badge={post.data.badge}
@@ -60,9 +68,4 @@ const timelineItems = [
       </>
     ))
   }
-  <TimelineCurve
-    title="Timeline"
-    quote="少年易老学难成"
-    items={timelineItems}
-  />
 </BaseLayout>

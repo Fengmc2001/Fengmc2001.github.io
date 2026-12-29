@@ -1,81 +1,72 @@
 ---
 import type { Locale } from "../lib/works";
-const {lang}=Astro.props as { lang: Locale };
-const prefix=lang==="en"?"":"/"+lang;
-const s={
-  ja:{
-    name:"呉 子吟", school:"東京理科大学 工学部 情報工学科", bio:"卒業研究では、視覚言語モデルに同じ質問を別の言語で尋ねたり、写真を替えたりして、忘却の効果がどこまで及ぶかを調べています。ロボットの動作計画と生物統計にも関心があります。",
-    work:"プロジェクト",cv:"経歴・資格",arm:"ブロックを重ね、崩さずに運ぶ",demo:"動作と位置データを見る",code:"コード",alt:"青と黄色のブロックを積み重ねた直後のロボットアーム",
-    task:"Qwen3-VL が組み立てた手順を Genesis で実行。固定配置での 1 試行を、1,202 点の位置履歴から検証しました。",course:"松尾・岩澤研究室 公開講座「Physical AI 応用編1」修了",date:"2026年11月",aws:"2026年10月",new:"最近の修了・認定",selected:"研究と制作",all:"すべて見る"
+const { lang } = Astro.props as { lang: Locale };
+const prefix = lang === "en" ? "" : "/" + lang;
+const text = {
+  ja: {
+    before: "", name: [["呉", "WU"], ["子", "ZI"], ["吟", "YIN"]], label: "呉 子吟（Wu Ziyin）", after: "です",
+    lead: ["視覚言語モデルに忘れさせたことは、", "聞き方を変えても忘れたままか。"],
+    body: [
+      "東京理科大学 工学部 情報工学科の卒業研究で、この問いに取り組んでいます。ある人物について答えなくなったモデルに、別の言語で聞き直したり、同じ人の違う写真を見せたりして、答えが戻るかどうかを調べます。",
+      "公開講座の課題でロボットアームのシミュレーションを動かしたほか、乳がん患者の公開データを使い、無再発生存率の比べ方を調べたこともあります。",
+      "2027年4月に、東京大学大学院 情報理工学系研究科 電子情報学専攻へ進学する予定です。",
+    ],
+    work: "プロジェクトを見る", cv: "履歴書を見る",
   },
-  en:{
-    name:"Ziyin Wu",school:"Information Engineering · Tokyo University of Science",bio:"I study how unlearning in vision-language models carries over to another language or a different photo. I also work on robot motion planning and biostatistics.",
-    work:"Projects",cv:"CV and credentials",arm:"Moving a stack of blocks without knocking it over",demo:"Explore the recording",code:"Code",alt:"Simulated arm hovering over two blocks stacked on the table",
-    task:"I gave Qwen3-VL a camera frame and a mixed-language instruction. A simulated arm executed the plan in Genesis. I checked the run against 1,202 position samples.",course:"Physical AI 応用編1 · Matsuo–Iwasawa Lab open course completed",date:"Nov 2026",aws:"Oct 2026",new:"Recent credentials",selected:"Selected work",all:"All projects"
+  en: {
+    before: "I'm", name: null, label: "Ziyin Wu", after: "",
+    lead: ["If a vision-language model forgets someone,", "does it forget them in every language?"],
+    body: [
+      "That is my undergraduate research question at Tokyo University of Science. I take a model that has stopped answering questions about a person, then ask again in another language or with a different photo of them.",
+      "For an open-course project, I had a vision-language model plan five actions for a simulated robot arm. I have also compared recurrence-free survival in a public breast cancer dataset.",
+      "In April 2027 I expect to start a master's in Information and Communication Engineering at the University of Tokyo.",
+    ],
+    work: "View projects", cv: "View CV",
   },
-  zh:{
-    name:"吴子吟",school:"东京理科大学 工学部 信息工程学科",bio:"毕业研究中，我把同一问题换成不同语言，或者换一张照片，观察视觉语言模型的遗忘效果是否还在。我也在做机械臂运动规划和生物统计分析。",
-    work:"查看项目",cv:"履历与证书",arm:"怎样把两块积木叠好，再一起搬走？",demo:"查看录像与轨迹",code:"代码",alt:"机械臂已将黄色积木叠在蓝色积木上",
-    task:"Qwen3-VL 根据初始画面和混合语言指令规划动作，机械臂在 Genesis 中执行。我用 1,202 个位置采样点检查了这次固定场景实验。",course:"修完松尾・岩澤研究室公开课 Physical AI 応用編1",date:"2026年11月",aws:"2026年10月",new:"近期证书与修了经历",selected:"研究与作品",all:"全部项目"
-  }
+  zh: {
+    before: "我是", name: [["吴", "WU"], ["子", "ZI"], ["吟", "YIN"]], label: "吴子吟（Wu Ziyin）", after: "",
+    lead: ["让视觉语言模型忘掉一个人，", "换种语言再问，它还答得出来吗？"],
+    body: [
+      "这是我在东京理科大学工学部信息工程学科做的毕业研究。模型不再回答关于某个人物的问题之后，我换一种语言，或者换一张同一个人的照片再问，看它会不会又答出来。",
+      "我还做过公开课的机械臂仿真项目，也用公开的乳腺癌数据比较过无复发生存率。",
+      "预计 2027 年 4 月进入东京大学大学院情报理工学系研究科，就读电子情报学专业。",
+    ],
+    work: "查看项目", cv: "查看简历",
+  },
 }[lang];
-const arm=prefix+"/physical-ai/";
 ---
-<div class="portfolio">
-  <div class="name"><h1>{s.name}</h1>{lang!=="en"&&<span>Ziyin Wu</span>}</div>
-  <div class="school">{s.school}</div>
-  <p>{s.bio}</p>
-  <nav>
-    <a href={prefix+"/projects/"}>{s.work} →</a>
-    <a href={prefix+"/cv/"}>{s.cv}</a>
-    <a href="https://github.com/Fengmc2001">GitHub ↗</a>
-  </nav>
-  <section class="spot">
-    <a href={arm} aria-label={s.demo} class="still">
-      <img src="/physical-ai/stack.jpg" width="960" height="720" alt={s.alt} fetchpriority="high"/>
-      <span>▶　02:01</span>
-    </a>
-    <div class="description">
-      <small>Physical AI　/　Genesis</small>
-      <h2><a href={arm}>{s.arm}</a></h2>
-      <p>{s.task}</p>
-      <nav><a href={arm}>{s.demo} →</a>
-      <a href={"https://github.com/Fengmc2001/vla-trial-physical-ai-2026"+(lang==="en"?"/blob/main/README.en.md":"")}>{s.code} ↗</a></nav>
-    </div>
-  </section>
-  <section class="credentials">
-    <h2>{s.new}</h2>
-    <div><time datetime="2026-11">{s.date}</time><a href={arm}>{s.course}</a></div>
-    <div><time datetime="2026-10">{s.aws}</time><a href={prefix+"/cv/#certifications"}>AWS Certified Solutions Architect – Associate</a></div>
-  </section>
-  <section class="more"><h2>{s.selected}</h2><a href={prefix+"/projects/"}>{s.all} →</a></section>
+<div class="intro">
+  {text.before && <p class="aside before">{text.before}</p>}
+  <h1 aria-label={text.label} class:list={{ latin: !text.name }}>
+    {text.name ? text.name.map(([char, sound]) => <ruby>{char}<rt>{sound}</rt></ruby>) : text.label}
+  </h1>
+  {text.after && <p class="aside">{text.after}</p>}
+  <p class="lead">{text.lead[0]}{lang === "en" && " "}<br />{text.lead[1]}</p>
+  <div class="body">{text.body.map((p) => <p>{p}</p>)}</div>
+  <div class="buttons">
+    <a class="btn" href={prefix + "/projects/"}>{text.work}</a>
+    <a class="btn btn-outline" href={prefix + "/cv/"}>{text.cv}</a>
+  </div>
 </div>
 <style>
-.portfolio{color:#172f36;max-width:850px;padding-top:26px}
-.name,.more,nav{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
-.name h1{font-size:clamp(2.45rem,5vw,3.65rem);font-weight:750;line-height:1.16;letter-spacing:-.04em}
-.name span{font-size:1.27rem;font-weight:450;color:#4c6570}
-.school{margin:9px 0 13px;font-weight:580;font-size:1.05rem}
-p{line-height:1.8;text-wrap:pretty;max-width:760px}
-nav{margin-top:18px;gap:24px;font-size:.94rem;font-weight:600}
-a{color:#06645d;text-underline-offset:.24rem}
-a:hover{color:#96371c;text-decoration:underline}
-.spot{display:grid;grid-template-columns:44% 1fr;background:#edf4f2;border-radius:14px;overflow:hidden;margin:28px 0}
-.still{position:relative;display:block;min-height:210px;background:#172536}
-.still img{display:block;object-fit:cover;height:100%;width:100%;object-position:50% 56%;position:absolute;inset:0}
-.still span{position:absolute;bottom:14px;left:16px;color:white;font-size:13px;background:#0a1727cc;padding:4px 10px;border-radius:6px}
-.description{padding:24px 25px;align-self:center}
-small{color:#086860;font-size:13px;font-weight:600;letter-spacing:.02em}
-.description h2{text-wrap:balance;font-size:clamp(1.18rem,2vw,1.45rem);font-weight:700;letter-spacing:-.025em;line-height:1.38;margin:9px 0}
-.description h2 a{color:inherit}
-.description p{font-size:.93rem;line-height:1.69}
-.description nav{font-size:.86rem;margin-top:12px;gap:8px 18px}
-.credentials{font-size:.94rem;margin:25px 0 36px}
-.credentials h2{font-size:1rem;font-weight:650;margin-bottom:8px}
-.credentials div{display:grid;grid-template-columns:112px 1fr;border-top:1px solid #cfddda;padding:10px 0;align-items:baseline}
-.credentials time{font-size:.85rem;color:#456164}
-.more{justify-content:space-between;margin-bottom:10px}
-.more h2{font-size:1.52rem;font-weight:700}
-.more a{font-size:.9rem}
-@media(max-width:720px){.spot{display:block}.still{min-height:0;aspect-ratio:1.66}.description{padding:18px}.portfolio{padding:0}.credentials div{display:block}.credentials time{display:block;margin-bottom:3px}.name{gap:11px}.name span{font-size:1rem}nav{font-size:.9rem;gap:10px 18px}.spot{margin:22px 0}}
+  .intro{padding-top:2.6rem}
+  h1{display:flex;align-items:flex-end;gap:.25rem;font-size:4.5rem;line-height:1;font-weight:800;letter-spacing:-.025em;color:#000}
+  h1.latin{display:block;font-size:5rem;letter-spacing:-.035em;margin-bottom:1.1rem}
+  rt{font-size:1.5rem;font-weight:500;letter-spacing:.1em;color:#767676;padding-bottom:.2em}
+  .aside{font-size:1.5rem;line-height:1.4;font-weight:500;color:var(--muted);margin-top:.9rem}
+  .before{margin:0 0 .5rem}
+  .lead{font-size:1.5rem;line-height:1.4;font-weight:700;margin-top:1.35rem;word-break:auto-phrase}
+  .body{margin-top:.9rem;line-height:1.75}
+  .body p{max-width:51rem;text-wrap:pretty}
+  .body p + p{margin-top:.55rem}
+  .buttons{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-top:1.5rem}
+  @media(max-width:767px){
+    .intro{padding-top:1.6rem}
+    h1{font-size:3.75rem}
+    h1.latin{font-size:clamp(3.2rem,17vw,4.2rem)}
+    rt{font-size:1.25rem}
+    .lead{font-size:clamp(1.05rem,4.8vw,1.35rem)}
+    .latin ~ .lead{text-wrap:balance}
+    .latin ~ .lead br{display:none}
+  }
 </style>

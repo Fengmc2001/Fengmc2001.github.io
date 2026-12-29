@@ -1,12 +1,12 @@
 ---
 title:
-  en: "Simple Linear Regression and Statistical Inference"
-  ja: "統計的推測と単回帰分析"
-  zh: "统计推断与简单线性回归分析"
+  en: "Municipal staff and population, by least squares"
+  ja: "6市町村の人口と職員数の回帰分析"
+  zh: "6 个市町村的人口与政府职员数"
 description:
-  en: "Pearson correlation coefficient and least squares estimation for simple linear regression."
-  ja: "ピアソン相関係数の計算と、最小二乗法による単回帰分析の正規方程式の導出。"
-  zh: "皮尔逊相关系数计算与基于最小二乘法的简单线性回归正规方程推导。"
+  en: "A regression line for six municipalities. I derived the normal equations, rewrote them in matrix form and ran them in Excel and R."
+  ja: "正規方程式を導いて行列で書き直し、Excel と R で計算しました。"
+  zh: "用最小二乘法拟合日本 6 个市町村的人口和政府职员人数。推导了正规方程，改写成矩阵形式，用 Excel 和 R 计算。"
 section: "research"
 badge: "Academic"
 heroImage: "/simple-linear-regression-analysis/zu1.jpg"

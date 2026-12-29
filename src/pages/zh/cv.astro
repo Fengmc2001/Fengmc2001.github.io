@@ -5,26 +5,30 @@ import TimeLineElement from "../../components/cv/TimeLine.astro";
 
 <BaseLayout
   title="CV"
-  description="吴子吟的履历与研究简介，方向包括 AI、多语言 MLLM 忘却、生物统计、因果推断和数据科学。"
+  description="吴子吟的简历：教育背景、视觉语言模型方向的毕业研究、奖项与证书。"
   sideBarActiveItemID="cv"
   lang="zh-CN"
 >
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">个人简介</div>
-  </div>
+  <h1 class="text-3xl font-bold mb-8">简历</h1>
 
-  <div class="mb-10 leading-relaxed">我在东京理科大学工学部信息工程学科学习。毕业研究关注视觉语言模型中的多语言遗忘。我也使用 Python 验证机械臂仿真动作，用 R 分析生存时间数据。</div>
+  <h2 class="text-2xl font-bold mb-4">个人简介</h2>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">教育背景</div>
-  </div>
+  <p class="mb-10 leading-relaxed">我在东京理科大学工学部信息工程学科读本科，毕业研究是视觉语言模型（VLM）的机器遗忘（machine unlearning）。此外，我用 Python 做过机械臂仿真，也用 R 分析过生存数据。</p>
+
+  <h2 class="text-2xl font-bold mb-4">教育背景</h2>
 
   <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement
+      title="东京大学大学院 情报理工学系研究科"
+      subtitle="预计 2027年4月入学 – 2029年3月毕业"
+    >
+      电子情报学专业，硕士研究生。
+    </TimeLineElement>
     <TimeLineElement
       title="东京理科大学"
       subtitle="2023年4月 – 预计2027年3月"
     >
-      工学部信息工程学科。预计于 2027年3月获得学士学位。目前 GPA 为 3.6/4.0，成绩排名 Top 10%。
+      工学部信息工程学科。预计于 2027年3月获得学士学位。目前 GPA 为 3.6/4.0，成绩排名前 10%。
     </TimeLineElement>
     <TimeLineElement
       title="早稻田言语学院"
@@ -38,83 +42,69 @@ import TimeLineElement from "../../components/cv/TimeLine.astro";
     </TimeLineElement>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">本科毕业研究</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">本科毕业研究</h2>
 
   <div class="time-line-container mb-10">
     <TimeLineElement
       title="大规模多模态模型忘却中的多语言一致性"
-      subtitle="当前本科毕业研究"
+      subtitle="进行中"
     >
-      当前正在进行与多语言大规模多模态模型 unlearning 相关的本科毕业研究。
-      研究重点是：在遗忘特定视觉信息或身份相关信息之后，模型的遗忘行为是否能够在不同语言之间保持一致。
-      该项目与可信 AI、模型行为分析和跨语言鲁棒性相关。
+      先让视觉语言模型（VLM）忘掉某个人物的信息，再换一种语言提问，或换一张同一个人的照片，评估遗忘的效果是否还在。
     </TimeLineElement>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">工作经历</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">工作经历</h2>
 
   <div class="time-line-container mb-10">
     <TimeLineElement
       title="株式会社新領域理工塾"
       subtitle="2023年 – 2026年"
     >
-      兼职。
+      兼职
     </TimeLineElement>
     <TimeLineElement
       title="中国旅人教育集団株式会社"
-      subtitle="2025年 – 至今"
+      subtitle="2025年至今"
     >
-      兼职。
+      兼职
     </TimeLineElement>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">奖项与奖学金</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">奖项与奖学金</h2>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li>2025年12月：日本统计学会统计检定准1级最优秀成绩奖</li>
+    <li>2025年12月：日本统计检定准 1 级最优秀成绩奖</li>
     <li>2024年4月：JEES 国际学生奖学金，学习支援</li>
     <li>2023年4月：文部科学省私费外国人留学生学习奖励费</li>
   </ul>
 
   <section class="mb-10" id="courses">
-    <h2 class="text-3xl font-bold mb-5">校外课程</h2>
-    <p class="leading-relaxed">2026年11月　修完东京大学工学系研究科松尾・岩澤研究室的公开课程 Physical AI 応用編1（2026 Summer）。</p>
-    <a class="link underline-offset-4" href="/zh/physical-ai/">最终项目与仿真记录 →</a>
+    <h2 class="text-2xl font-bold mb-4">校外课程</h2>
+    <p class="leading-relaxed">2026年11月：东京大学松尾·岩泽研究室公开课「Physical AI 応用編1（2026 Summer）」结业。校外学生也可以修读。</p>
+    <a class="text-link" href="/zh/physical-ai/">最终项目与仿真记录 →</a>
   </section>
 
-  <div class="mb-5">
-    <h2 class="text-3xl w-full font-bold scroll-mt-20" id="certifications">证书与考试成绩</h2>
-  </div>
+  <h2 class="text-2xl font-bold mb-4 scroll-mt-20" id="certifications">证书与考试成绩</h2>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li>2026年10月　<a class="link underline-offset-4" href="https://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Certified Solutions Architect – Associate</a></li>
+    <li>2026年10月：<a class="text-link" href="https://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Certified Solutions Architect – Associate</a></li>
     <li>2026年3月：SAS Certified Specialist: Base Programming Using SAS 9.4</li>
-    <li>2025年12月：日本统计学会统计检定准1级，93/100</li>
-    <li>2025年10月：日本统计学会统计检定2级，77/100</li>
+    <li>2025年12月：日本统计检定准 1 级，93/100</li>
+    <li>2025年10月：日本统计检定 2 级，77/100</li>
     <li>2025年：TOEFL iBT 92，Reading 28 / Listening 20 / Speaking 22 / Writing 22</li>
     <li>2024年2月：JLPT N1，137/180</li>
   </ul>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">技能</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">技能</h2>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li><strong>AI / 机器学习：</strong>机器学习、模型行为分析、可信 AI、多语言 MLLM unlearning</li>
-    <li><strong>编程：</strong>Python、R、C、LaTeX、SAS、HTML、SQL</li>
-    <li><strong>定量 / 技术：</strong>统计学、数据分析、统计建模、可重复报告</li>
-    <li><strong>研究兴趣：</strong>AI、生物统计、因果推断、真实世界数据、临床研究方法学</li>
+    <li><strong>编程：</strong>Python、R、SQL、SAS、C、HTML、LaTeX</li>
+    <li><strong>机器学习：</strong>视觉语言模型评估、图像分类</li>
+    <li><strong>统计：</strong>生存分析、回归分析、贝叶斯推断、假设检验与样本量计算</li>
+    <li><strong>关注方向：</strong>机器遗忘、因果推断、真实世界数据分析</li>
   </ul>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">语言能力</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">语言能力</h2>
 
   <ul class="list-disc mx-6">
     <li>中文：母语</li>

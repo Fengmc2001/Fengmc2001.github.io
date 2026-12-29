@@ -4,11 +4,9 @@ import { Image } from "astro:assets";
 const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
 ---
 
-<div
-  class="rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]"
->
+<div class="note-card rounded-lg bg-base-100">
   <a href={url} target={target} data-astro-reload={/^\/(?:Interview-Practice-Graduate-public|OpenInterview-Coach|multilingual-vlm-unlearning-thesis-public)\//.test(url)}>
-    <div class="hero-content flex-col md:flex-row">
+    <div class="hero-content flex-col md:flex-row justify-start">
       {
         img && (
           <Image
@@ -16,28 +14,32 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
             width={750}
             height={422}
             format="webp"
-            alt={title}
+            alt=""
             class="max-w-full md:max-w-[13rem] rounded-lg"
           />
         )
       }
       <div class="grow w-full">
-        <h1 class="text-xl font-bold">
+        <h3 class="text-xl font-bold leading-snug">
           {title}
-          {badge && <div class="badge badge-secondary mx-2">{badge}</div>}
-        </h1>
-        <p class="py-1 text-1xl">{desc}</p>
-        <div class="card-actions justify-end">
-          {
-            tags &&
-              tags.map((tag) => (
-                <a href={`${tag_url}/${tag}`} class="badge badge-outline">
-                  {tag}
-                </a>
-              ))
-          }
-        </div>
+          {badge && <span class="tag">{badge}</span>}
+        </h3>
+        <p class="py-1 leading-relaxed">{desc}</p>
       </div>
     </div>
   </a>
+  {
+    tags && (
+      <div class="flex flex-wrap justify-end gap-x-1 px-4 pb-2">
+        {tags.map((tag: string) => (
+          <a href={`${tag_url}/${tag}`} class="tag-link">#{tag}</a>
+        ))}
+      </div>
+    )
+  }
 </div>
+<style>
+  .note-card>a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+  .tag-link{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .5rem;font-size:.875rem;color:var(--muted)}
+  .tag-link:hover{color:#000;text-decoration:underline;text-underline-offset:.28em}
+</style>

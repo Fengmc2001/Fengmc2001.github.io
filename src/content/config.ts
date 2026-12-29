@@ -27,8 +27,6 @@ const blogCollection = defineCollection({ schema: blogSchema });
 const workSchema = z.object({
     title: localeTextSchema,
     description: localeTextSchema,
-    summaryTitle: localeTextSchema.optional(),
-    summary: localeTextSchema.optional(),
     section: z.enum(["research", "writing"]),
     badge: z.string(),
     heroImage: z.string().optional(),

@@ -5,8 +5,8 @@ import HorizontalCard from "../../components/HorizontalCard.astro";
 import TimelineCurve from "../../components/TimelineCurve.astro";
 import { getCollection } from "astro:content";
 import createSlug from "../../lib/createSlug";
+import Credentials from "../../components/Credentials.astro";
 import ProjectEntry from "../../components/ProjectEntry.astro";
-import { featuredWorks } from "../../lib/works";
 import { isPublicNote, notesForLocale } from "../../lib/blogFilters";
 
 const posts = notesForLocale(await getCollection("blog"), "zh")
@@ -14,39 +14,46 @@ const posts = notesForLocale(await getCollection("blog"), "zh")
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const works = await getCollection("works");
 const lastPosts = posts.slice(0, 3);
-const selectedWorks = featuredWorks(works, "zh").filter(w => ['multilingual-mllm-unlearning', 'rotterdam-chemo-rfs', 'interview-practice'].includes(w.slug));
+const picked = ["physical-ai", "multilingual-mllm-unlearning", "handwriting-layout", "rotterdam-chemo-rfs", "interview-practice"];
+const selectedWorks = picked.flatMap((slug) => works.filter((work) => work.slug === slug));
 
 // 仅当某篇 blog 标题/描述需要在主页 Latest notes 用本地化版本展示时，
 // 才往这里加条目。绝大多数情况留空，回退到文章 frontmatter。
-const noteCopy: Record<string, { title: string; description: string; badge?: string }> = {};
+const noteCopy: Record<string, { title: string; description: string; badge?: string }> = {
+  "graduation-research": {
+    title: "毕业研究笔记：用多种语言评估视觉语言模型的遗忘",
+    description: "刚开始做研究时整理的背景知识，以及评估时关注的四个方面。正文为日文。",
+    badge: "Trustworthy AI",
+  },
+  "research-proposal": {
+    title: "生物统计与因果推断学习笔记",
+    description: "整理目前学到的观察性数据因果推断方法：目标试验模拟、随时间变化的治疗、宽限期和 clone-censor-weight。正文为日文。",
+    badge: "Biostatistics",
+  },
+};
 
 const timelineItems = [
-  {
-    date: "2020",
-    title: "高中毕业",
-  },
-  {
-    date: "2022",
-    title: "来到日本",
-  },
-  {
-    date: "2023",
-    title: "入学",
-  },
-  {
-    date: "2026年5月9日",
-    title: "开设主页",
-  },
+  { date: "2020年", title: "高中毕业" },
+  { date: "2022年", title: "来到日本" },
+  { date: "2023年", title: "进入东京理科大学" },
+  { date: "2026年5月9日", title: "这个网站上线" },
+  { date: "2027年4月", title: "预计进入东京大学大学院" },
 ];
 ---
 
-<BaseLayout sideBarActiveItemID="home" title="吴子吟 | 视觉语言模型、机器人与生物统计" lang="zh" description="我在东京理科大学工学部信息工程学科学习。毕业研究关注视觉语言模型中的多语言遗忘。我也使用 Python 验证机械臂仿真动作，用 R 分析生存时间数据。" showParticles={false} image="/physical-ai/stack.jpg">
+<BaseLayout sideBarActiveItemID="home" title="吴子吟 | 视觉语言模型、机器人与生物统计" lang="zh" description="吴子吟的作品集。东京理科大学工学部信息工程学科本科生，毕业研究是视觉语言模型的机器遗忘。另有机械臂仿真、手写字排版和生存分析等项目。" image="/physical-ai/stack.jpg">
   <PortfolioIntro lang="zh" />
-  {selectedWorks.map((work) => <ProjectEntry work={work} locale="zh" />)}
+  <TimelineCurve title="经历" quote="少年易老学难成" items={timelineItems} />
 
-  <div>
-    <div class="text-2xl w-full font-bold mb-4 mt-8">研究笔记</div>
-  </div>
+  <section>
+    <h2 class="text-3xl font-bold mb-2">代表项目</h2>
+    {selectedWorks.map((work) => <ProjectEntry work={work} locale="zh" />)}
+    <a class="text-link inline-flex items-center min-h-11 mt-2" href="/zh/projects/">全部项目 →</a>
+  </section>
+
+  <Credentials lang="zh" />
+
+  <h2 class="text-3xl font-bold mb-3 mt-14">学习笔记</h2>
 
   {
     lastPosts.map((post) => {
@@ -71,9 +78,4 @@ const timelineItems = [
       );
     })
   }
-  <TimelineCurve
-    title="经历"
-    quote="少年易老学难成"
-    items={timelineItems}
-  />
 </BaseLayout>

@@ -3,23 +3,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import TimeLineElement from "../components/cv/TimeLine.astro";
 ---
 
-<BaseLayout title="CV" sideBarActiveItemID="cv">
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Profile</div>
-  </div>
+<BaseLayout title="CV" description="CV of Ziyin Wu: education, undergraduate research on vision-language models, awards and certifications." sideBarActiveItemID="cv">
+  <h1 class="text-3xl font-bold mb-8">CV</h1>
 
-  <div class="mb-10 leading-relaxed">I study Information Engineering at Tokyo University of Science. My undergraduate work looks at multilingual unlearning in vision-language models. I also build robot simulations in Python and analyze time-to-event data in R.</div>
+  <h2 class="text-2xl font-bold mb-4">Profile</h2>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Education</div>
-  </div>
+  <p class="mb-10 leading-relaxed">I study at Tokyo University of Science, where my research is on unlearning in vision-language models (VLMs). I have also run a simulated robot arm in Python and analyzed time-to-event data in R.</p>
+
+  <h2 class="text-2xl font-bold mb-4">Education</h2>
 
   <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement
+      title="The University of Tokyo"
+      subtitle="Expected Apr 2027 – Mar 2029"
+    >
+      Master's program, Department of Information and Communication Engineering, Graduate School of Information Science and Technology.
+    </TimeLineElement>
     <TimeLineElement
       title="Tokyo University of Science"
       subtitle="Apr 2023 – Mar 2027 expected"
     >
-      Faculty of Engineering, Department of Information Engineering. Bachelor's degree expected March 2027. Current GPA: 3.6/4.0, Top 10%.
+      Faculty of Engineering, Department of Information and Computer Technology. Bachelor's degree expected March 2027. Current GPA: 3.6/4.0, Top 10%.
     </TimeLineElement>
     <TimeLineElement
       title="Waseda Language School"
@@ -33,42 +37,35 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
     </TimeLineElement>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Undergraduate Research</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">Undergraduate Research</h2>
 
   <div class="time-line-container mb-10">
     <TimeLineElement
       title="Multilingual Consistency in Unlearning for Large Multimodal Models"
       subtitle="Current undergraduate research"
     >
-      Current undergraduate research on unlearning in multilingual large multimodal models, focusing on whether forgetting behavior remains consistent across languages after unlearning specific visual or identity-related information.
-      The project is related to trustworthy AI, model behavior analysis, and cross-lingual robustness.
+      I evaluate unlearning in vision-language models (VLMs). After a model has been made to forget a person, I change the language of the question or show another photo of the same person and check whether the person stays forgotten.
     </TimeLineElement>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Employment</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">Employment</h2>
 
   <div class="time-line-container mb-10">
     <TimeLineElement
       title="株式会社新領域理工塾"
       subtitle="2023 – 2026"
     >
-      Part-time position.
+      Part-time
     </TimeLineElement>
     <TimeLineElement
       title="中国旅人教育集団株式会社"
       subtitle="2025 – Present"
     >
-      Part-time position.
+      Part-time
     </TimeLineElement>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Awards & Scholarships</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">Awards & Scholarships</h2>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
     <li>Dec 2025: Japan Statistical Society Certificate Grade Pre-1 Best Performance Award</li>
@@ -77,17 +74,15 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
   </ul>
 
   <section class="mb-10" id="courses">
-    <h2 class="text-3xl font-bold mb-5">Open courses</h2>
-    <p class="leading-relaxed">November 2026 · Completed Physical AI 応用編1 (2026 Summer), an open course offered by the Matsuo–Iwasawa Lab at the University of Tokyo’s School of Engineering.</p>
-    <a class="link underline-offset-4" href="/physical-ai/">Final project and recorded run →</a>
+    <h2 class="text-2xl font-bold mb-4">Open courses</h2>
+    <p class="leading-relaxed">Nov 2026: Completed Physical AI 応用編1 (2026 Summer), an open course run by the Matsuo–Iwasawa Lab at the University of Tokyo, which also takes students from other universities.</p>
+    <a class="text-link" href="/physical-ai/">Final project and recorded run →</a>
   </section>
 
-  <div class="mb-5">
-    <h2 class="text-3xl w-full font-bold scroll-mt-20" id="certifications">Certifications & Test Scores</h2>
-  </div>
+  <h2 class="text-2xl font-bold mb-4 scroll-mt-20" id="certifications">Certifications & Test Scores</h2>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li>October 2026 · <a class="link underline-offset-4" href="https://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Certified Solutions Architect – Associate</a></li>
+    <li>Oct 2026: <a class="text-link" href="https://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Certified Solutions Architect – Associate</a></li>
     <li>Mar 2026: SAS Certified Specialist: Base Programming Using SAS 9.4</li>
     <li>Dec 2025: Japan Statistical Society Certificate Grade Pre-1, 93/100</li>
     <li>Oct 2025: Japan Statistical Society Certificate Grade 2, 77/100</li>
@@ -95,20 +90,16 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
     <li>Feb 2024: JLPT N1, 137/180</li>
   </ul>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Skills</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">Skills</h2>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li><strong>AI / Machine Learning:</strong> Machine Learning, Model Behavior Analysis, Trustworthy AI, Multilingual MLLM Unlearning</li>
-    <li><strong>Programming:</strong> Python, R, C, LaTeX, SAS, HTML, SQL</li>
-    <li><strong>Quantitative / Technical:</strong> Statistics, Data Analysis, Statistical Modeling, Reproducible Reports</li>
-    <li><strong>Research Interests:</strong> AI, Biostatistics, Causal Inference, Real-World Data, Clinical Research Methods</li>
+    <li><strong>Programming:</strong> Python, R, SQL, SAS, C, HTML, LaTeX</li>
+    <li><strong>Machine learning:</strong> evaluating vision-language models, image classification</li>
+    <li><strong>Statistics:</strong> survival analysis, regression, Bayesian inference, hypothesis testing and sample size calculation</li>
+    <li><strong>Interests:</strong> machine unlearning, causal inference, real-world data</li>
   </ul>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Languages</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">Languages</h2>
 
   <ul class="list-disc mx-6">
     <li>Chinese: Native</li>

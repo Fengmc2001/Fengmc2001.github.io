@@ -1,0 +1,228 @@
+---
+import type { Locale } from "../lib/works";
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const text = {
+  ja: {
+    title: "手書きの文字を重ならないように並べる",
+    tag: "文書画像処理",
+    lead: "原稿の写真から切り出した手書きの漢字を並べて、別の文を組むプログラムです。等間隔に置くと、「我想到一件事」の「我」の右側が「想」に触れました。字の形はそのままで、位置をずらすと離れます。",
+    even: "等間隔", adjusted: "調整後", detail: "「我想」の部分を拡大したもの",
+    early: "初めのころの出力",
+    v3: "第3版の「我想到一件事」です。「到」と「件」はまだ原稿から切り出せておらず、別に補いました。",
+    versions: "次は「面对面谈一次」の第8版、第29版、第53版です。版ごとに字形、インクの色、位置をまとめて変えたため、どの変更が効いたのかはこの画像からは分かりません。",
+    version: (n: number) => `第${n}版`,
+    problem: "等間隔では収まらない字",
+    problemText: "行の幅を字数で割ると、1字ぶんの枠が決まります。「我」も「想」もその枠より幅があるので、枠の中央に置いただけで隣に入り込みます。反対に「一」の前後は空きすぎます。",
+    steps: "写真から一行を組むまで",
+    step: [
+      ["字を切り出す", "行の曲がりを直してから、字の境目を動的計画法で探します。見るのは、字の幅、境目が横切るインクの量、手で付けた目印です。つながった線は、大部分が収まる字にまとめて割り当てます。2字にまたがる線だけを切れ目で分け、結果は目で見て確かめました。"],
+      ["字を選ぶ", "原稿で隣り合っていた字は、組のまま使います。組がなければ1字ずつ探し、同じ字形が続かないようにします。今回は8ページから切り出した2,575個を使いました。"],
+      ["間隔を決める", "線の骨格から書き始めと書き終わりの位置を推定し、隣り合う漢字1,320組に当てはめたリッジ回帰で字間を見積もります。次に高さを調整し、インクが重なる位置を避けます。写真に筆順は残らないので、書き始めと書き終わりは推定です。"],
+      ["紙に載せる", "字を並べ終えてから、ゆがみと明暗を加えます。下は第53版とは別に作っていた旧版の「学习和生活」です。"],
+    ],
+    paper: ["原稿", "白地に組んだ行", "同じ行を紙に載せたもの"],
+    noDeep: "規則と回帰で位置を決めていて、深層生成モデルの学習はしていません。",
+    compare: "字形をそろえて配置だけを比べる",
+    compareText: "上下の行で、字形、大きさ、インクの濃さ、行の幅をそろえ、位置だけを変えました。等間隔の行は比較のために作ったもので、以前の版の出力ではありません。",
+    counted: "同じ画素で2字の不透明度がどちらも0.15を超えていれば、その隣り合う2字を重なった1組と数えました。句読点も含みます。",
+    table: { head: ["重なった組", "等間隔", "調整後"], rows: [["上の4行（40組）", "5", "0"], ["字形を選び直した20回の合計（800組）", "97（約12%）", "0"], ["1回ごとの範囲（40組中）", "3〜7", "0"]] },
+    limits: "結果の読み方",
+    limit: [
+      "調整後が0組なのは、重なりを避ける処理を入れたからです。読みやすいか、書いた人の字に似ているかは測っていません。「面对面谈一次」は等間隔でも0組でしたが、並びが整っているとは限りません。",
+      "20回の試行で変えたのは字形の選び方だけです。文は同じ4行を使いました。",
+    ],
+    holdout: "同じ句のあるページを使わずに組む",
+    holdoutText: "「在今后的学习和生活中」は、この句が書かれたページは使わず、ほかの3ページの字で組みました。最後の「中」は、原稿のほうが縦の線を長く引いています。同じ人の字なので、別の人の字でもうまくいくかは確かめていません。上の表にも入れていません。",
+    holdoutLabels: ["原稿", "別のページの字で組んだ行"],
+    role: "個人で制作したプロジェクトです。",
+    permission: "手書きの画像は、書いた人の許可を得て、短い部分だけを載せています。",
+    back: "プロジェクト一覧",
+  },
+  en: {
+    title: "Setting handwriting without collisions",
+    tag: "Document imaging",
+    lead: "This program cuts Chinese characters out of photographed handwriting and sets new sentences with them. On an even grid, the right side of 我 ran into 想. Moving the same two characters was enough to separate them.",
+    even: "Even spacing", adjusted: "Adjusted", detail: "我想, enlarged",
+    early: "Early output",
+    v3: "This is 我想到一件事 (“I thought of something”) in version 3. 到 and 件 had not been cut from the manuscript yet, so they were filled in separately.",
+    versions: "Below is 面对面谈一次 (“talk face to face”) in versions 8, 29 and 53. Each version changed the glyphs, ink color and positions together, so these images cannot show which change helped.",
+    version: (n: number) => `Version ${n}`,
+    problem: "Why an even grid fails",
+    problemText: "Dividing the line width by the number of characters gives each one an equal cell. Both 我 and 想 are wider than that cell, so centering them pushes their strokes into each other. The flat 一 has the opposite problem and leaves large gaps.",
+    steps: "From a photograph to a line of text",
+    step: [
+      ["Cut out the characters", "The program straightens each line, then uses dynamic programming to place the cuts. It weighs character width, the ink a cut would cross and marks added by hand. A connected piece of ink goes to whichever character holds most of it. Only strokes that really run across two characters are divided at the cut, and I check the results by eye."],
+      ["Choose the glyphs", "Characters that were neighbors in the manuscript stay together. If no such group exists, the program picks single characters and limits repeats. This experiment used 2,575 samples from eight pages."],
+      ["Set the spacing", "From the ink skeleton, the program estimates where each character's strokes begin and end. A ridge regression fitted to 1,320 neighboring pairs then suggests a gap. The program then adjusts each character's height and avoids positions where the ink overlaps. A photograph does not record stroke order, so the endpoints are estimates."],
+      ["Put it on paper", "Warping and shading come after the layout. These images of 学习和生活 come from an older version of the code, not from version 53."],
+    ],
+    paper: ["Manuscript", "Line set on white", "Same line on paper"],
+    noDeep: "Rules and a regression decide the positions. I didn't train a deep generative model.",
+    compare: "The same glyphs, set twice",
+    compareText: "Each pair of lines uses the same glyphs, size, ink and line width. Only the positions differ. The evenly spaced lines were made for this comparison and are not an early version.",
+    counted: "A pair counts as overlapping if both characters exceed 0.15 opacity at any shared pixel. Punctuation is included.",
+    table: { head: ["Overlapping pairs", "Even", "Adjusted"], rows: [["The four lines above (40 pairs)", "5", "0"], ["20 runs with different glyphs (800 pairs)", "97 (about 12%)", "0"], ["Range in a single run (of 40)", "3–7", "0"]] },
+    limits: "What the numbers show",
+    limit: [
+      "The adjusted count is 0 because the layout step avoids overlaps. I did not measure whether the result is easier to read or closer to the writer's hand. 面对面谈一次 had no overlaps even on the grid, which does not mean that it looks well spaced.",
+      "The 20 runs changed only which glyphs were picked. The four sentences stayed the same.",
+    ],
+    holdout: "Leaving out the original page",
+    holdoutText: "For 在今后的学习和生活中 I left out the page that contains the phrase and used characters from three other pages. The last vertical stroke of 中 runs longer in the manuscript. All pages are by the same writer, so this says nothing about other people's handwriting. The line is not included in the table.",
+    holdoutLabels: ["Manuscript", "Set with characters from other pages"],
+    role: "This is a personal project.",
+    permission: "The writer gave permission to show these short excerpts.",
+    back: "All projects",
+  },
+  zh: {
+    title: "让手写字排成一行，又不撞在一起",
+    tag: "文档图像处理",
+    lead: "这个程序从手写稿的照片里切出汉字，再用它们排出别的句子。等距排列时，「我想到一件事」里「我」右边的笔画碰到了「想」。字形不动，只挪位置，两个字就分开了。",
+    even: "等距", adjusted: "调整后", detail: "「我想」局部放大",
+    early: "早期的效果",
+    v3: "这是第 3 版的「我想到一件事」。当时还没有从原稿里切出「到」和「件」，这两个是另外补的字。",
+    versions: "下面是「面对面谈一次」在第 8、29、53 版里的样子。每一版都同时改了字形、墨色和位置，所以单看图，分不出是哪一项起了作用。",
+    version: (n: number) => `第 ${n} 版`,
+    problem: "等距为什么不行",
+    problemText: "用行宽除以字数，每个字分到一样宽的格子。「我」和「想」都比格子宽，居中一放，笔画就伸进了旁边。「一」又太扁，前后空出一大块。",
+    steps: "从照片到一行字",
+    step: [
+      ["切字", "先把弯曲的行拉直，再用动态规划找字与字的边界，依据是字宽、切口穿过的墨量和人工标记。连在一起的墨迹如果大部分落在一个字里，就整块归给它；真正跨两个字的连笔才沿切口分开，最后由人检查。"],
+      ["选字", "原稿里本来相邻的字，整组拿来用。找不到成组的再选单字，同时避免总用同一个样本。这次用了 8 页里切出的 2,575 个样本。"],
+      ["定间距", "从笔画骨架估计起笔和收笔的位置，再用 1,320 组相邻汉字拟合的岭回归估算字距。接着调高低，避开墨迹相交的位置。照片里没有笔顺，起收笔只是估计。"],
+      ["放到纸上", "字排好之后，才加上变形和明暗。下面的「学习和生活」用的是更早的另一套代码，不是在第 53 版上接着做的。"],
+    ],
+    paper: ["原稿", "白底排字", "同一行的纸面效果"],
+    noDeep: "位置由规则和回归决定，没有训练深度生成模型。",
+    compare: "同一批字，排两次",
+    compareText: "上下两行的字形、大小、墨量和行宽都相同，只有位置不同。等距的那一行是为了对照新做的，不是早期版本。",
+    counted: "两个相邻的字在同一像素上的不透明度都超过 0.15，就算一对相交。标点也计算在内。",
+    table: { head: ["相交的字对", "等距", "调整后"], rows: [["上面四行（40 对）", "5", "0"], ["换用不同的单字样本重排 20 次，合计 800 对", "97（约 12%）", "0"], ["单次的范围（40 对中）", "3–7", "0"]] },
+    limits: "这些数字说明什么",
+    limit: [
+      "调整后是 0，因为算法本来就会避开相交。是否更好读、更像本人的字，都没有测量。「面对面谈一次」在等距时也没有相交，但不等于排得好看。",
+      "20 次里变的只是选用哪些样本，句子始终是这四行。",
+    ],
+    holdout: "不用原稿那一页，重新排一遍",
+    holdoutText: "排「在今后的学习和生活中」时，去掉了这句话所在的那一页，从另外三页取字。最后的「中」，原稿的竖笔拖得更长。几页都是同一个人写的，所以换一个人的字行不行，还没有验证。这一句没有算进上面的表。",
+    holdoutLabels: ["原稿", "用其他页的字排成"],
+    role: "这是个人独立完成的项目。",
+    permission: "页面只展示手写稿里的短句，已获书写者许可。",
+    back: "全部项目",
+  },
+}[lang];
+const dir = "/handwriting-layout/";
+const size: Record<string, [number, number]> = {
+  "version-3": [259, 53], "version-8": [247, 56], "version-29": [247, 56], "version-53": [244, 52],
+  "paper-manuscript": [602, 172], "paper-layout": [216, 50], "paper-output": [204, 55],
+  "holdout-manuscript": [1280, 236], "holdout-adjusted": [471, 58],
+};
+const lines = [["我想到一件事。", 296, 65], ["面对面谈一次。", 313, 61], ["午后下了一场小雨，我在窗前看书。", 623, 65], ["合上书，我又想到了一个问题。", 535, 59]] as const;
+const step = (i: number) => text.step[i];
+---
+<article class="hand">
+  <h1>{text.title}<span class="tag">{text.tag}</span></h1>
+  <p>{text.lead}</p>
+  <figure>
+    <div class="closeup">
+      {[["even", 88], ["adjusted", 114]].map(([kind, width]) => (
+        <div style={`flex:${width}`}>
+          <svg viewBox={`0 0 ${width} 65`} role="img" aria-label={`我想（${kind === "even" ? text.even : text.adjusted}）`}>
+            <image href={`${dir}line-1-${kind}.png`} width="296" height="65" />
+          </svg>
+          <span>{kind === "even" ? text.even : text.adjusted}</span>
+        </div>
+      ))}
+    </div>
+    <figcaption>{text.detail}</figcaption>
+  </figure>
+
+  <h2>{text.early}</h2>
+  <figure class="single"><img src={dir + "version-3.png"} width="259" height="53" alt="我想到一件事" /></figure>
+  <p>{text.v3}</p>
+  <p>{text.versions}</p>
+  <div class="three">
+    {[8, 29, 53].map((n) => (
+      <figure><img src={`${dir}version-${n}.png`} width={size[`version-${n}`][0]} height={size[`version-${n}`][1]} alt="面对面谈一次" loading="lazy" /><figcaption>{text.version(n)}</figcaption></figure>
+    ))}
+  </div>
+
+  <h2>{text.problem}</h2>
+  <p>{text.problemText}</p>
+
+  <h2>{text.steps}</h2>
+  {[0, 1, 2, 3].map((i) => (<><h3>{step(i)[0]}</h3><p>{step(i)[1]}</p></>))}
+  <div class="three">
+    {["manuscript", "layout", "output"].map((name, i) => (
+      <figure><img src={`${dir}paper-${name}.png`} width={size[`paper-${name}`][0]} height={size[`paper-${name}`][1]} alt="学习和生活" loading="lazy" /><figcaption>{text.paper[i]}</figcaption></figure>
+    ))}
+  </div>
+  <p>{text.noDeep}</p>
+
+  <h2>{text.compare}</h2>
+  <p>{text.compareText}</p>
+  <div class="pairs">
+    {lines.map(([line, width, height], i) => (
+      <dl>
+        {(["even", "adjusted"] as const).map((kind) => (
+          <div><dt>{text[kind]}</dt><dd><img src={`${dir}line-${i + 1}-${kind}.png`} width={width} height={height} alt={line} loading="lazy" style={`width:${(width / 6.23).toFixed(2)}%`} /></dd></div>
+        ))}
+      </dl>
+    ))}
+  </div>
+  <p>{text.counted}</p>
+  <table>
+    <thead><tr>{text.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>{text.table.rows.map(([name, a, b]) => <tr><th scope="row">{name}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+  </table>
+
+  <h2>{text.limits}</h2>
+  {text.limit.map((p) => <p>{p}</p>)}
+
+  <h2>{text.holdout}</h2>
+  <div class="holdout">
+    {["holdout-manuscript", "holdout-adjusted"].map((name, i) => (
+      <figure><img src={`${dir}${name}.png`} width={size[name][0]} height={size[name][1]} alt="在今后的学习和生活中" loading="lazy" /><figcaption>{text.holdoutLabels[i]}</figcaption></figure>
+    ))}
+  </div>
+  <p>{text.holdoutText}</p>
+
+  <p class="end">{text.role}{lang === "en" && " "}{text.permission}</p>
+  <a class="text-link back" href={(lang === "en" ? "" : "/" + lang) + "/projects/"}>{text.back}</a>
+</article>
+<style>
+  .hand{max-width:852px}
+  h1{font-size:1.875rem;font-weight:700;line-height:1.35;text-wrap:balance}
+  h2{font-size:1.5rem;font-weight:700;line-height:1.4;margin:3rem 0 .7rem}
+  h3{font-size:1.125rem;font-weight:700;margin:1.5rem 0 .2rem}
+  p{margin:.7rem 0;line-height:1.8;max-width:46rem;text-wrap:pretty}
+  h3+p{margin-top:.2rem}
+  img,svg{display:block;width:100%;height:auto}
+  figcaption,.closeup span{display:block;margin-top:.5rem;font-size:.875rem;color:var(--muted)}
+  .closeup{display:flex;gap:2.5rem;border-block:1px solid var(--line);padding:1.5rem 0 1rem;margin-top:1.5rem}
+  .closeup span{color:#000;font-weight:600;font-size:.9375rem}
+  .single{max-width:518px;margin-top:1rem}
+  .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:1.25rem 0;align-items:end}
+  .pairs{margin:1.5rem 0}
+  dl{border-top:1px solid var(--line);padding:1rem 0}
+  dl div{display:grid;grid-template-columns:7rem minmax(0,1fr);align-items:center}
+  dt{font-size:.875rem;color:var(--muted)}
+  dl div+div dt{color:#000;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-variant-numeric:tabular-nums}
+  th,td{padding:.65rem .5rem;border-bottom:1px solid var(--line);text-align:right;line-height:1.5}
+  th:first-child{text-align:left;padding-left:0}
+  tbody th{font-weight:400}td{white-space:nowrap}td:last-child{font-weight:700}
+  thead{font-size:.875rem;color:var(--muted)}
+  .holdout{display:grid;gap:1.25rem;margin:1rem 0}
+  .holdout figure{max-width:640px}
+  .end{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+  .back{display:inline-block;padding:.7rem 0;margin-top:.5rem;font-weight:500}
+  @media(max-width:640px){
+    h1{font-size:1.6rem}
+    .closeup{gap:1.25rem}
+    .three{grid-template-columns:1fr}.three figure{max-width:18rem}
+    dl div{grid-template-columns:1fr;gap:.15rem}dl div+div{margin-top:.6rem}
+    td{white-space:normal}thead th{white-space:nowrap}
+  }
+</style>

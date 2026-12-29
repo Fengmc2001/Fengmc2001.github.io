@@ -18,9 +18,9 @@ const { page } = Astro.props;
 const params = Astro.params;
 ---
 
-<BaseLayout title={"笔记 - " + params.tag} sideBarActiveItemID="blog">
+<BaseLayout lang="zh" title={"笔记 - " + params.tag} sideBarActiveItemID="blog">
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">笔记 - {params.tag}</div>
+    <h1 class="text-3xl w-full font-bold">笔记：{params.tag}</h1>
   </div>
   {
     page.data.length === 0 ? (
@@ -29,7 +29,7 @@ const params = Astro.params;
         <p>该标签下还没有笔记。</p>
       </div>
     ) : (
-      <ul>
+      <div>
         {page.data.map((post) => (
           <>
             <HorizontalCard
@@ -44,7 +44,7 @@ const params = Astro.params;
             <div class="divider my-0" />
           </>
         ))}
-      </ul>
+      </div>
     )
   }
 

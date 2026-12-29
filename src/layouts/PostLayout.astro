@@ -9,7 +9,9 @@ export interface Props extends BlogSchema {
   headings?: any[];
 }
 
-const { title, description, pubDate, updatedDate, heroImage, badge, tags = [], headings = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, badge, tags = [], headings = [], locale: postLocale } = Astro.props;
+// 旧笔记没有写 locale，正文都是日文；中文、英文文章在 frontmatter 里标明。
+const lang = postLocale ?? "ja";
 dayjs.extend(localizedFormat);
 const displayDate = dayjs(pubDate).format("ll");
 
@@ -18,7 +20,7 @@ const locale = path.startsWith("/ja/") ? "ja" : path.startsWith("/zh/") ? "zh" :
 const tagPrefix = locale === "en" ? "/blog/tag" : `/${locale}/blog/tag`;
 ---
 
-<AcademicNoteLayout title={title} description={description} image={heroImage} ogType="article" headings={headings}>
+<AcademicNoteLayout lang={lang} title={title} description={description} image={heroImage} ogType="article" headings={headings}>
   <article class="prose prose-slate prose-lg max-w-none w-full pb-20">
     {heroImage && <Image width={840} height={472} format="webp" src={heroImage} alt={title} class="w-full mb-8 rounded-xl shadow-sm object-cover border border-slate-100" />}
     
@@ -45,7 +47,7 @@ const tagPrefix = locale === "en" ? "/blog/tag" : `/${locale}/blog/tag`;
       {tags && tags.length > 0 && (
         <div class="flex flex-wrap gap-2 mt-6">
           {tags.map((tag) => (
-            <a href={`${tagPrefix}/${tag}`} class="bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors px-3 py-1 rounded-full text-sm font-medium no-underline">
+            <a href={`${tagPrefix}/${tag}`} class="bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition-colors inline-flex items-center min-h-11 md:min-h-0 px-3 py-1 rounded-sm text-sm font-medium no-underline">
               #{tag}
             </a>
           ))}

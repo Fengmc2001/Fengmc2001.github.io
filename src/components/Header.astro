@@ -33,21 +33,21 @@ const languageLinks = locales.map((locale) => ({
   class="sticky lg:hidden top-0 z-30 flex h-16 w-full justify-center bg-opacity-90 backdrop-blur transition-all duration-100 bg-base-100 text-base-content shadow-sm"
 >
   <div class="navbar">
-    <div class="navbar-start">
-      <label for="my-drawer" class="btn btn-square btn-ghost">
+    <div class="navbar-start w-auto">
+      <label for="my-drawer" class="btn btn-square btn-ghost" aria-label={{ en: "Menu", ja: "メニュー", zh: "菜单" }[currentLocale]}>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-5 h-5 stroke-current"
           ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
       </label>
     </div>
-    <div class="navbar-center">
-      <a class="btn btn-ghost normal-case text-xl" href={homeHref}>Ziyin Wu</a>
+    <div class="navbar-center grow justify-center">
+      <a class="btn btn-ghost normal-case text-xl px-1 sm:px-4 max-[379px]:text-base" href={homeHref}>Ziyin Wu</a>
     </div>
-    <div class="navbar-end">
-      <div class="flex items-center gap-1">
+    <div class="navbar-end w-auto">
+      <div class="flex items-center">
         {
           languageLinks.map((link) => (
-            <a class:list={["btn btn-xs sm:btn-sm whitespace-nowrap", link.isCurrent ? "btn-active" : "btn-ghost"]} href={link.href} hreflang={link.code}>
+            <a class:list={["btn btn-sm h-11 min-h-11 px-2 text-xs sm:text-sm sm:px-3 whitespace-nowrap", link.isCurrent ? "btn-active" : "btn-ghost"]} href={link.href} hreflang={link.code} aria-current={link.isCurrent ? "true" : undefined}>
               {link.label}
             </a>
           ))
@@ -61,7 +61,7 @@ const languageLinks = locales.map((locale) => ({
   <div class="flex items-center gap-1 rounded-lg bg-base-100/80 p-1 backdrop-blur">
     {
       languageLinks.map((link) => (
-        <a class:list={["btn btn-sm whitespace-nowrap", link.isCurrent ? "btn-active" : "btn-ghost"]} href={link.href} hreflang={link.code}>
+        <a class:list={["btn btn-sm whitespace-nowrap", link.isCurrent ? "btn-active" : "btn-ghost"]} href={link.href} hreflang={link.code} aria-current={link.isCurrent ? "true" : undefined}>
           {link.label}
         </a>
       ))

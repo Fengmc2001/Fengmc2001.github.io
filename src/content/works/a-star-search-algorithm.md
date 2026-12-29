@@ -1,12 +1,12 @@
 ---
 title:
-  en: "A* Search Algorithm for Path Planning"
-  ja: "A*探索アルゴリズムによる経路計画"
-  zh: "基于A*搜索算法的路径规划"
+  en: "Finding a route between stations with A*"
+  ja: "路線図を使った経路探索と A*"
+  zh: "用 A* 搜索车站之间的路线"
 description:
-  en: "Implementation of the classical A* search algorithm for optimal pathfinding."
-  ja: "古典的な人工知能手法であるA*アルゴリズムを用いた最適経路探索の実装。"
-  zh: "经典人工智能A*搜索算法在最优路径规划中的实现。"
+  en: "Uniform-cost search, greedy best-first search and A* on the same station map, compared by path quality and the number of states each one explores."
+  ja: "同じ路線網で最適探索、最良優先探索、A* を動かし、調べた状態の数と経路の最適性を比べました。"
+  zh: "在同一张车站路线图上运行一致代价搜索、贪心最佳优先搜索和 A*，比较各自搜索的状态数和路径是否最优。"
 section: "writing"
 badge: "Academic"
 heroImage: "/a-star-search-algorithm/kadai1-1.png"

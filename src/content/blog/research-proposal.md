@@ -1,6 +1,6 @@
 ---
 title: "生物統計学・因果推論の学習ノート"
-description: "Target Trial Emulation、time-varying treatment、grace period、clone-censor-weight など、観察医療データに対する因果推論の方法論について現時点までに学んだ内容の整理。"
+description: "標的試験エミュレーション、時間依存性治療、猶予期間、clone-censor-weight など、観察データから因果効果を推定する方法について、これまでに学んだことをまとめました。"
 pubDate: "2026-05-08"
 updatedDate: "2026-05-09"
 heroImage: "/research.svg"

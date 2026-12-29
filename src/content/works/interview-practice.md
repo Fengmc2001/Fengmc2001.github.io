@@ -1,12 +1,12 @@
 ---
 title:
-  en: "Practice a technical interview in Japanese or English"
-  ja: "面接の練習帳　日本語・英語"
-  zh: "日英双语面试练习"
+  en: "Practice explaining your research in one minute"
+  ja: "自分の研究を1分で説明する練習帳"
+  zh: "练习用一分钟讲清自己的研究"
 description:
-  en: "Try 18 prompts and their follow-ups. The browser keeps your recording in memory and discards it when you move on."
-  ja: "「あなたの研究を専門外の人に説明してください」。1分で答えた後は、もう一歩踏み込んだ質問で練習できます。大学院と技術面接向けの全18問です。"
-  zh: "18 组研究与技术面试题，附追问、虚构示例和本地录音功能。切换题目后清除录音。"
+  en: "There are 18 questions for graduate school and engineering interviews, in Japanese and English. Each has a follow-up. Recordings stay in the page and are cleared when you move on."
+  ja: "大学院の面接とエンジニアの採用面接を想定した18問を、日本語と英語で用意しました。1分で答えたら、追加の質問にも挑戦できます。録音は次の質問に進むと消えます。"
+  zh: "18 道题，涵盖日本研究生入学面试和技术面试，日英双语，每题都有追问。录音只留在页面里，换题就清除。"
 section: research
 badge: JavaScript
 projectUrl:
@@ -14,6 +14,6 @@ projectUrl:
   ja: "/Interview-Practice-Graduate-public/"
   zh: "/Interview-Practice-Graduate-public/"
 pubDate: "2026-12-29"
-order: 4
+order: 5
 featured: true
 ---

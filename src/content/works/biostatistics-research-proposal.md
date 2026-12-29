@@ -1,20 +1,12 @@
 ---
 title:
-  en: "Biostatistics Research Proposal"
-  ja: "生物統計学の研究計画"
-  zh: "生物统计学研究计划"
-summaryTitle:
-  en: "Biostatistics & Causal Inference"
-  ja: "生物統計学・因果推論"
-  zh: "生物统计与因果推断"
+  en: "A study plan for target trial emulation"
+  ja: "観察データから治療の効果を調べるための研究計画"
+  zh: "用观察性数据研究治疗效果的计划"
 description:
-  en: "Research planning around clinical research methodology, causal inference, target trial emulation, and real-world data analysis."
-  ja: "臨床研究方法論、因果推論、標的試験エミュレーション、リアルワールドデータ解析を中心とした研究計画。"
-  zh: "围绕临床研究方法学、因果推断、标的试验模拟和真实世界数据分析的研究规划。"
-summary:
-  en: "Research interests in target trial emulation, causal inference, real-world data, and clinical research methodology."
-  ja: "標的試験エミュレーション、因果推論、リアルワールドデータ、臨床研究方法論への関心。"
-  zh: "关注标的试验模拟、因果推断、真实世界数据和临床研究方法论。"
+  en: "A plan for estimating a treatment effect from real-world data. It starts by writing down the trial you would have run if you could."
+  ja: "理想の臨床試験を先に決め、観察データでそれに近い比較を組み立てる「標的試験エミュレーション」についての計画です。"
+  zh: "先写清楚理想的临床试验，再用真实世界数据做出尽量接近的比较，也就是目标试验模拟。这是围绕它写的研究计划。"
 section: "research"
 badge: "Research"
 heroImage: "/research.svg"

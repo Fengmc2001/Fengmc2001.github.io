@@ -10,21 +10,21 @@ const prefix = locale === "en" ? "" : "/" + locale;
 const text = {
   ja: {
     title: "生物統計とデータ解析",
-    intro: "同じデータから出発しても、比較する集団や打ち切りの扱いで見えるものは変わります。最初の例では2つの集団を切り替えられます。続く3つは R を使った授業の演習です。",
-    notes: "ほかのノート", reports: "授業のレポート", pdf: "各レポートの本文を日本語で読めます。シミュレーションを再実行する場合は、上の各項目から現在のコードを開いてください。",
-    award: "統計検定 準1級　最優秀成績賞", guide: "受験記（中国語）", plan: "今後は、観察データを使うときに治療開始時点をどうそろえるかを、標的試験エミュレーションの観点から考えたいです。"
+    intro: "Rotterdam の乳がんデータの解析と、R を使った授業の演習3つを載せています。最初の例では、比べる集団を切り替えて推定値の違いを見られます。",
+    notes: "ほかのノート", reports: "授業のレポート", pdf: "提出したレポートの本文です。計算をやり直すときは、上の各項目からリンクしている最新のコードを使ってください。",
+    award: "統計検定 準1級　最優秀成績賞", guide: "合格体験記（中国語）", plan: "次は標的試験エミュレーションで、観察データで治療開始の時点をどうそろえるかに取り組みます。"
   },
   en: {
     title: "Biostatistics and data analysis",
-    intro: "Which patients enter a comparison? What happens when follow-up ends early? Start with two ways to look at the Rotterdam cohort, then explore three exercises in R.",
-    notes: "Related notes", reports: "Course reports in Japanese", pdf: "These are reading copies of the original write-ups. The code links above point to the current versions of the analyses.",
-    award: "Japan Statistical Society Certificate Grade Pre-1 · Best Performance Award", guide: "Study notes in Chinese", plan: "I’m interested in how to align the start of treatment and follow-up when emulating a target trial with observational data."
+    intro: "This page has an analysis of the Rotterdam breast cancer cohort and three course exercises in R. In the first example you can switch between the whole cohort and the node-positive patients and see how the estimate changes.",
+    notes: "Related notes", reports: "Course reports in Japanese", pdf: "These are the reports I handed in. To rerun the calculations, use the current code linked from each project above.",
+    award: "JSSC Grade Pre-1 · Best Performance Award", guide: "Study notes in Chinese", plan: "I’m interested in how to align the start of treatment and follow-up when emulating a target trial with observational data."
   },
   zh: {
     title: "生物统计与数据分析",
-    intro: "哪些人进入了比较？提前结束随访会如何影响估计？这里收录了 Rotterdam 队列分析和三项 R 语言课程练习。",
-    notes: "其他笔记", reports: "日文课程报告", pdf: "这些是原始报告的公开阅读版。复算时可使用上方每项分析所附的新版代码。",
-    award: "日本统计检定准 1 级 · 最優秀成績賞", guide: "备考记录", plan: "我想进一步研究如何在观察数据中模拟目标试验，尤其是如何对齐治疗开始和随访起点。"
+    intro: "这里有一份 Rotterdam 乳腺癌数据的分析，和三个用 R 做的课程练习。第一个例子可以在“全部患者”和“淋巴结阳性患者”之间切换，看估计值怎么变。",
+    notes: "其他笔记", reports: "日文课程报告", pdf: "这是当时提交的报告。想重新计算，请用上面各项目链接里的最新代码。",
+    award: "日本统计检定准 1 级 · 最优秀成绩奖", guide: "备考记录", plan: "接下来想研究怎样用观察性数据做目标试验模拟（target trial emulation），尤其是如何对齐治疗开始和随访起点。"
   },
 }[locale];
 const works = await getCollection("works");
@@ -44,13 +44,13 @@ const related = ["biostatistics-research-proposal", "statistical-inference-hypot
   <div class="collection">
     <h1>{text.title}</h1>
     <p class="lead">{text.intro}</p>
-    <ProjectEntry work={get("rotterdam-chemo-rfs")} locale={locale} />
-    {reports.map(([id]) => <ProjectEntry work={get(id)} locale={locale} />)}
+    <ProjectEntry work={get("rotterdam-chemo-rfs")} locale={locale} heading="h2" />
+    {reports.map(([id]) => <ProjectEntry work={get(id)} locale={locale} heading="h2" />)}
     <section>
       <h2>{text.reports}</h2>
       <p>{text.pdf}</p>
       <ul>
-        {reports.map(([id, route]) => <li><a href={route} data-astro-reload>{workCard(get(id), locale).title}<span>PDF ↗</span></a></li>)}
+        {reports.map(([id, route]) => <li><a class="text-link" href={route} data-astro-reload>{workCard(get(id), locale).title}<span>PDF ↗</span></a></li>)}
       </ul>
     </section>
     <section>
@@ -59,24 +59,21 @@ const related = ["biostatistics-research-proposal", "statistical-inference-hypot
       <ul>
         {related.map(id => {
           const {title, url} = workCard(get(id), locale);
-          return <li><a href={url}>{title}<span>→</span></a></li>;
+          return <li><a class="text-link" href={url}>{title}<span>→</span></a></li>;
         })}
       </ul>
     </section>
-    <aside><strong>{text.award}</strong><a href={prefix + "/blog/jssc-pre1-experience/"}>{text.guide} →</a></aside>
+    <aside><strong>{text.award}</strong><a class="text-link" href={prefix + "/blog/jssc-pre1-experience/"}>{text.guide} →</a></aside>
   </div>
 </BaseLayout>
 <style>
-  .collection{max-width:850px;color:#172f36}
-  h1{font-size:clamp(1.8rem,3vw,2.3rem);font-weight:710;line-height:1.22;letter-spacing:-.024em}
-  p{margin:.65rem 0;line-height:1.77;max-width:740px;text-wrap:pretty}
-  .lead{margin:1rem 0 1.55rem}
-  section{margin:2rem 0}
-  h2{font-size:1.35rem;font-weight:680}
-  ul{margin:1rem 0}
-  li{border-top:1px solid #dbe6e5}
-  a{color:#00605b;font-weight:560;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.68rem 0}
-  a:hover{text-decoration:underline;text-underline-offset:3px}
-  span{font-size:.81rem;flex-shrink:0}
-  aside{margin:1.2rem 0;background:#eff5f3;padding:1rem 1.3rem .36rem;border-radius:12px}
+  .collection{max-width:852px}
+  h1{font-size:1.875rem;font-weight:700;line-height:1.25}
+  p{margin:.65rem 0;line-height:1.75;max-width:51rem;text-wrap:pretty}
+  .lead{margin:1rem 0 .8rem}
+  section{margin:2.8rem 0}
+  section>h2{font-size:1.5rem;font-weight:700}
+  ul{margin:.6rem 0}
+  li a,aside a{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:500}
+  aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1.5rem;background:var(--panel);padding:.8rem 1.25rem;border-radius:8px}
 </style>

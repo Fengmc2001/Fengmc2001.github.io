@@ -77,14 +77,11 @@ const resolveProjectUrl = (
   return projectUrl[locale] ?? projectUrl.en;
 };
 
-export const workCard = (work: WorkEntry, locale: Locale, options?: { useSummary?: boolean; url?: string }) => {
-  const title = options?.useSummary && work.data.summaryTitle ? work.data.summaryTitle : work.data.title;
-  const description = options?.useSummary && work.data.summary ? work.data.summary : work.data.description;
-
+export const workCard = (work: WorkEntry, locale: Locale, options?: { url?: string }) => {
   return {
-    title: localizedText(title, locale),
+    title: localizedText(work.data.title, locale),
     img: work.data.heroImage,
-    desc: localizedText(description, locale),
+    desc: localizedText(work.data.description, locale),
     url: options?.url ?? (resolveProjectUrl(work.data.projectUrl, locale) ?? projectRoutes[locale]),
     badge: work.data.badge,
   };

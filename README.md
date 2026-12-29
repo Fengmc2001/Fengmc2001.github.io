@@ -4,19 +4,27 @@
 
 ## 日本語
 
-東京理科大学での卒業研究と、個人で取り組んだ実装や解析をまとめています。ロボットの動きを見るところから始めるなら、[シミュレーションの再生ページ](https://fengmc2001.github.io/ja/physical-ai/)で「2 個を B へ」を選んでください。搬送中のブロックの高さと水平距離が映像に合わせて変わります。
+呉 子吟の個人サイトです。卒業研究のほか、実装やデータ解析のプロジェクトを載せています。
 
-- [卒業研究の評価方法](https://fengmc2001.github.io/multilingual-vlm-unlearning-thesis-public/)は、合成データで試せます。
-- [Rotterdam の生存時間解析](https://fengmc2001.github.io/rotterdam-chemo-rfs/)では、比較する集団と推定する量を整理しました。
-- [面接の練習帳](https://fengmc2001.github.io/Interview-Practice-Graduate-public/)には、日英で 18 問と追問を用意しました。
+- [ロボットアームの記録](https://fengmc2001.github.io/ja/physical-ai/)：「2個を B へ」を選ぶと、重ねたブロックを運ぶ場面から再生します。高さと水平距離の数値も映像に合わせて変わります。
+- [手書き文字の組版](https://fengmc2001.github.io/ja/handwriting-layout/)：切り出した漢字を、字の線が重ならないように並べ直しました。
+- [卒業研究の評価方法](https://fengmc2001.github.io/multilingual-vlm-unlearning-thesis-public/)：視覚言語モデルの忘却を評価する方法を、合成データで試せます。
+- [Rotterdam の生存時間解析](https://fengmc2001.github.io/rotterdam-chemo-rfs/)：比べる集団と重み付けによって、推定値がどう変わるかを見られます。
+- [面接の練習帳](https://fengmc2001.github.io/Interview-Practice-Graduate-public/)：日本語と英語で18問あり、それぞれに追加の質問があります。
 
 ## English
 
-This is my portfolio and notebook. To see the robot arm at work, open [the recording](https://fengmc2001.github.io/physical-ai/) and choose “Carry both”. The readout follows the height of each block and the horizontal gap between their centers.
+This is my personal site, with my undergraduate research, software projects and data analyses.
 
-- [Explore the evaluation design for my undergraduate research](https://fengmc2001.github.io/multilingual-vlm-unlearning-thesis-public/?lang=en) with synthetic data.
-- [Explore the Rotterdam survival analysis](https://fengmc2001.github.io/rotterdam-chemo-rfs/?lang=en) and see how the target population affects the comparison.
-- [Practice an interview](https://fengmc2001.github.io/Interview-Practice-Graduate-public/?lang=en) with 18 bilingual questions and follow-ups.
+- [Robot arm recording](https://fengmc2001.github.io/physical-ai/): choose “Carry both” to watch the stacked blocks move. The height and gap readings follow the video.
+- [Handwriting layout](https://fengmc2001.github.io/handwriting-layout/): new sentences set in handwritten characters, spaced so that the ink doesn't overlap.
+- [How I evaluate unlearning](https://fengmc2001.github.io/multilingual-vlm-unlearning-thesis-public/?lang=en) in vision-language models, shown with synthetic data.
+- [Rotterdam survival analysis](https://fengmc2001.github.io/rotterdam-chemo-rfs/?lang=en): switch the population and see how the estimate changes.
+- [Interview practice](https://fengmc2001.github.io/Interview-Practice-Graduate-public/?lang=en): 18 questions with follow-ups, in Japanese and English.
+
+## 中文
+
+吴子吟的个人主页，收录毕业研究（视觉语言模型的机器遗忘）和其他项目：机械臂仿真、手写字排版、生存分析、面试练习工具等。网站有日、英、中三个版本，[从中文主页开始看](https://fengmc2001.github.io/zh/)。
 
 ## ローカルでの確認 / Local build
 

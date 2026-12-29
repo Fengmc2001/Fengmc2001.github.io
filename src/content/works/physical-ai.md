@@ -1,12 +1,12 @@
 ---
 title:
-  en: "Stacking and carrying blocks with a Qwen3-VL plan"
-  ja: "Qwen3-VL とロボットアームでブロックを積んで運ぶ"
-  zh: "用 Qwen3-VL 规划机械臂的叠放与搬运动作"
+  en: "Stacking two blocks and carrying them together"
+  ja: "積んだブロックを2個まとめて運ぶロボットアーム"
+  zh: "把两块积木叠起来一起搬走"
 description:
-  en: "Replay five moves in Genesis and follow the position of each block. A short Python script checks all seven criteria from a single recorded run."
-  ja: "Genesis で 5 段階の操作を再生しながら、ブロックの位置を確認できます。固定配置の 1 試行について、GPU なしで 7 項目の判定を再現できます。"
-  zh: "回看五步仿真操作和积木的位置变化。可用 CPU 复核一次固定场景试验中的七项判定。"
+  en: "Qwen3-VL planned five actions and a simulated arm carried them out in Genesis. You can replay the run and recheck its seven criteria on a CPU. So far I've done one evaluation run, with a fixed layout."
+  ja: "Qwen3-VL が立てた5つの手順を、Genesis 上のロボットアームで実行しました。動作を再生でき、7項目の判定は GPU なしで確かめられます。ブロックの配置を固定した1試行です。"
+  zh: "Qwen3-VL 规划五步动作，由 Genesis 里的仿真机械臂执行。可以回放过程，也可以不用 GPU 复核七项判定。正式试验只做了一次，场景固定。"
 section: research
 badge: Robotics
 heroImage: "/physical-ai/stack.jpg"

@@ -1,12 +1,12 @@
 ---
 title:
-  ja: "空欄と0点を区別して成績を集計する"
   en: "When is a score really zero?"
-  zh: "空白和零分，算平均时有什么区别？"
+  ja: "空欄と0点を区別して平均を出す"
+  zh: "没有成绩，和考了零分是一回事吗"
 description:
-  ja: "読解の点数は同じでも、数学が未記録の人と0点の人では総点の扱いが変わります。架空の成績表を使い、集計方法によって平均の分母がどう変わるかを確かめられます。"
-  en: "Filling blanks with zero changes both the total and the number of people in the average. Filter a fictional score sheet and compare the two calculations."
-  zh: "用虚构成绩表比较两种汇总方法，观察把缺失值填成 0 后，平均值的分子和分母如何改变。"
+  en: "In a fictional score sheet, the nine people with both scores have a mean total of 54.2. Count the other three people's missing scores as zero, and the mean for all twelve is 46.2."
+  ja: "架空の成績表で、2科目の得点がそろった9人の合計点は平均54.2点です。残る3人の空欄を0点として12人で計算すると、46.2点になります。"
+  zh: "虚构成绩表里，两科成绩完整的 9 个人，总分平均 54.2 分。把另外 3 个人缺的科目当成 0 分、12 个人一起算，就成了 46.2 分。"
 section: research
 badge: "SQLite · Flask"
 projectUrl:
@@ -14,6 +14,6 @@ projectUrl:
   ja: "/sql_university_research-public/"
   zh: "/sql_university_research-public/?lang=en"
 pubDate: "2026-12-29"
-order: 10
+order: 11
 featured: true
 ---

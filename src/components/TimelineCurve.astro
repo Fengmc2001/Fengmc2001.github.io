@@ -1,240 +1,86 @@
 ---
-type TimelineItem = {
+interface TimelineItem {
   date: string;
   title: string;
-  description?: string;
-};
-
-const {
-  title,
-  quote = "少年易老学难成",
-  items,
-} = Astro.props as {
+}
+interface Props {
   title: string;
   quote?: string;
   items: TimelineItem[];
-};
+}
 
+const { title, quote = "少年易老学难成", items } = Astro.props;
 const quoteChars = Array.from(quote);
 const isCjkQuote = /[\u3000-\u9fff]/.test(quote);
+
+// The curve is two joined cubic Béziers in a 1000 × 120 box. Sampling it here
+// puts every dot on the line, however many dates there are.
+const curve = [
+  [[4, 82], [180, 14], [350, 112], [520, 62]],
+  [[520, 62], [690, 12], [780, 20], [996, 80]],
+];
+const path = curve.map(([a, b, c, d], i) => (i ? "" : `M ${a.join(" ")} `) + `C ${[b, c, d].map((p) => p.join(" ")).join(", ")}`).join(" ");
+const at = ([a, b, c, d]: number[][], t: number, k: number) =>
+  (1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * d[k];
+const heightAt = (x: number) => {
+  const segment = curve.find((s) => x <= s[3][0]) ?? curve[1];
+  let low = 0, high = 1;
+  for (let i = 0; i < 24; i++) {
+    const mid = (low + high) / 2;
+    if (at(segment, mid, 0) < x) low = mid; else high = mid;
+  }
+  return at(segment, low, 1);
+};
+const points = items.map((item, i) => {
+  const x = 6 + (i / items.length) * 1000;
+  const y = heightAt(x);
+  // Where the line falls away to the right, the label sits above it.
+  return { ...item, x: x / 10, y: (y / 120) * 100, above: heightAt(x + 110) > y };
+});
 ---
 
-<section class="journey my-10">
-  <div class="journey-heading">
-    <div class="journey-title">{title}</div>
-    <div class:list={["journey-quote", isCjkQuote && "journey-quote-cjk"]} aria-label={quote}>
-      {
-        quoteChars.map((char) => (
-          <span class:list={["quote-char", char === " " && "quote-space"]} aria-hidden="true">
-            {char === " " ? "\u00A0" : char}
-          </span>
-        ))
-      }
-    </div>
-  </div>
-
-  <div class="timeline-panel" style={`--timeline-count: ${items.length};`}>
-    <svg class="timeline-curve" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M 14 78 C 190 22, 360 102, 520 58 S 770 28, 986 72" />
+<section class="journey">
+  <h2>{title}</h2>
+  <p class:list={["quote", { cjk: isCjkQuote }]}>
+    <span class="sr-only">{quote}</span>
+    {quoteChars.map((char) => <span aria-hidden="true">{char === " " ? "\u00A0" : char}</span>)}
+  </p>
+  <div class="panel">
+    <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d={path} vector-effect="non-scaling-stroke"></path>
     </svg>
-
-    <div class="timeline-grid">
-      {
-        items.map((item) => (
-          <article class="timeline-item">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-label">
-              <div class="timeline-date">{item.date}</div>
-              <div class="timeline-title">{item.title}</div>
-            </div>
-          </article>
-        ))
-      }
-    </div>
+    <ol>
+      {points.map(({ date, title, x, y, above }) => (
+        <li class:list={{ above }} style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`}>
+          <div><span class="date">{date}</span>{title}</div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
 <style>
-  .journey-heading {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.35rem;
-    margin-bottom: 0.1rem;
-  }
-
-  .journey-quote {
-    font-family: "Yu Mincho", "Hiragino Mincho ProN", "Songti SC", "STFangsong", "FangSong", serif;
-    font-weight: 400;
-    color: rgba(15, 23, 42, 0.78);
-  }
-
-  .journey-title {
-    font-family: inherit;
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1.1;
-    color: #000;
-    text-align: center;
-  }
-
-
-
-  .journey-quote {
-    font-size: 0.82rem;
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    width: min(40rem, 72%);
-    color: rgba(51, 65, 85, 0.5);
-    text-align: center;
-  }
-
-  .journey-quote-cjk {
-  width: min(30rem, 42%);
-  font-size: 1.2rem;
-  }
-
-  .quote-char {
-    display: inline-block;
-  }
-
-  .quote-space {
-    width: 0.3rem;
-  }
-
-  .timeline-panel {
-    position: relative;
-    min-height: 9.5rem;
-    overflow: visible;
-  }
-
-  .timeline-curve {
-    position: absolute;
-    top: 1.15rem;
-    left: 0;
-    width: 100%;
-    height: 6.8rem;
-    color: rgba(71, 85, 105, 0.18);
-  }
-
-  .timeline-curve path {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.2;
-    stroke-linecap: round;
-  }
-
-  .timeline-grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(var(--timeline-count), minmax(0, 1fr));
-    min-height: 9.5rem;
-  }
-
-  .timeline-item {
-    position: relative;
-    min-width: 0;
-  }
-
-  .timeline-item:nth-child(1) {
-    padding-top: 4.85rem;
-  }
-
-  .timeline-item:nth-child(2) {
-    padding-top: 1.95rem;
-  }
-
-  .timeline-item:nth-child(3) {
-    padding-top: 4.1rem;
-  }
-
-  .timeline-item:nth-child(4) {
-    padding-top: 2.6rem;
-  }
-
-  .timeline-item:nth-child(n + 5) {
-    padding-top: 3.3rem;
-  }
-
-  .timeline-dot {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 9999px;
-    background: rgba(51, 65, 85, 0.42);
-    box-shadow:
-      0 0 0 0.22rem rgba(148, 163, 184, 0.08),
-      0 0 0 1px rgba(51, 65, 85, 0.08);
-  }
-
-  .timeline-label {
-    margin-top: 0.45rem;
-    margin-left: -0.1rem;
-    max-width: 6.8rem;
-    font-weight: 300;
-    color: rgba(51, 65, 85, 0.66);
-  }
-
-  .timeline-date {
-    font-size: 0.68rem;
-    line-height: 1.1;
-    letter-spacing: 0.03em;
-  }
-
-  .timeline-title {
-    margin-top: 0.15rem;
-    font-size: 0.74rem;
-    line-height: 1.35;
-  }
-
-  @media (max-width: 768px) {
-    .journey-heading {
-      margin-bottom: 0.85rem;
-    }
-
-    .journey-quote {
-      width: 100%;
-      gap: 0.18rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .timeline-curve {
-      display: none;
-    }
-
-    .timeline-panel {
-      min-height: 0;
-    }
-
-    .timeline-grid {
-      display: block;
-      min-height: 0;
-      border-left: 1px solid rgba(71, 85, 105, 0.16);
-      margin-left: 0.2rem;
-      padding-left: 1.25rem;
-    }
-
-    .timeline-item,
-    .timeline-item:nth-child(n) {
-      padding-top: 0;
-      margin-bottom: 1rem;
-    }
-
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: -1.48rem;
-      top: 0.25rem;
-    }
-
-    .timeline-label {
-      margin-top: 0;
-      max-width: none;
-    }
+  .journey{margin:2.6rem 0 3.5rem}
+  h2{font-size:1.75rem;font-weight:700;line-height:1.1;text-align:center;color:#000}
+  .quote{display:flex;justify-content:space-between;width:min(34rem,72%);margin:.6rem auto 0;color:#6b6f76;font-family:"Yu Mincho","Hiragino Mincho ProN","Songti SC","Noto Serif JP","Noto Serif CJK JP","STFangsong","FangSong",serif;font-size:1rem}
+  .quote.cjk{width:min(23rem,70%);font-size:1.2rem}
+  .panel{position:relative;height:7rem;margin:2.1rem 0 3rem}
+  svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  path{fill:none;stroke:#c9cdd2;stroke-width:1.2;stroke-linecap:round}
+  li{position:absolute;width:0;height:0;font-size:.875rem;line-height:1.4;color:#50555c}
+  li::before{content:"";position:absolute;left:-.21rem;top:-.21rem;width:.42rem;height:.42rem;border-radius:50%;background:#8d929a;box-shadow:0 0 0 .22rem #94a3b81f}
+  li>div{position:absolute;left:-.21rem;top:.7rem;width:max-content;max-width:10.2rem}
+  .above>div{top:auto;bottom:.65rem}
+  .date{display:block;font-size:.8125rem;letter-spacing:.03em}
+  @media(max-width:767px){
+    .quote,.quote.cjk{width:auto;justify-content:center;flex-wrap:wrap;gap:0 .3em}
+    .quote:not(.cjk){gap:0}
+    .panel{height:auto;margin:1.6rem 0 0}
+    svg{display:none}
+    ol{border-left:1px solid #c9cdd2;margin-left:.3rem;padding-left:1.25rem}
+    li{position:relative;left:auto!important;top:auto!important;width:auto;height:auto;margin-bottom:1rem}
+    li:last-child{margin-bottom:0}
+    li::before{left:-1.49rem;top:.4rem}
+    li>div,.above>div{position:static;max-width:none}
   }
 </style>

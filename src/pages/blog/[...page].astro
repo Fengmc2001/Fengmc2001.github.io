@@ -20,9 +20,9 @@ interface Props {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title="Blog" sideBarActiveItemID="blog" showParticles={false}>
+<BaseLayout title="Notes" sideBarActiveItemID="blog" showParticles={false}>
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Blog</div>
+    <h1 class="text-3xl w-full font-bold">Notes</h1>
   </div>
 
   {
@@ -32,7 +32,7 @@ const { page } = Astro.props;
         <p>There are no blog posts to show at the moment. Check back later!</p>
       </div>
     ) : (
-      <ul>
+      <div>
         {page.data.map((post) => (
           <>
             <HorizontalCard
@@ -47,7 +47,7 @@ const { page } = Astro.props;
             <div class="divider my-0" />
           </>
         ))}
-      </ul>
+      </div>
     )
   }
 

@@ -37,3 +37,4 @@ class PortfolioTest(unittest.TestCase):
                 self.assertIn("multilingual-vlm-unlearning-thesis-public", home)
                 self.assertIn("Interview-Practice-Graduate-public", home)
                 self.assertIn("OpenInterview-Coach", projects)
+                self.assertIn(f'href="/{prefix}handwriting-layout/"', projects)

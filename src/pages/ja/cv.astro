@@ -5,76 +5,72 @@ import TimeLineElement from "../../components/cv/TimeLine.astro";
 
 <BaseLayout
   title="CV"
-  description="東京理科大学 工学部 情報工学科に在籍する呉 子吟の履歴と研究プロフィールです。"
+  description="東京理科大学 工学部 情報工学科 呉 子吟の履歴書です。学歴、卒業研究、受賞、資格をまとめています。"
   sideBarActiveItemID="cv"
   lang="ja"
 >
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">プロフィール</div>
-  </div>
+  <h1 class="text-3xl font-bold mb-8">履歴書</h1>
 
-  <div class="mb-10 leading-relaxed">東京理科大学 工学部 情報工学科に在籍しています。卒業研究では、視覚言語モデルにおける多言語の忘却を評価しています。授業や課外のプロジェクトでは、Python でロボットの動作を検証し、R で生存時間データを分析しました。</div>
+  <h2 class="text-2xl font-bold mb-4">プロフィール</h2>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">学歴</div>
-  </div>
+  <p class="mb-10 leading-relaxed">東京理科大学 工学部 情報工学科で、視覚言語モデル（VLM）の忘却（machine unlearning）を研究しています。ほかに、Python でロボットアームのシミュレーションを動かし、R で生存時間データを解析しました。</p>
+
+  <h2 class="text-2xl font-bold mb-4">学歴</h2>
 
   <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement
+      title="東京大学大学院 情報理工学系研究科"
+      subtitle="2027年4月入学予定 – 2029年3月修了予定"
+    >
+      電子情報学専攻 修士課程。
+    </TimeLineElement>
     <TimeLineElement
       title="東京理科大学"
       subtitle="2023年4月 – 2027年3月卒業予定"
     >
-      工学部 情報工学科。学士号取得予定（2027年3月）。現在の GPA は 3.6/4.0、上位 10% です。
+      工学部 情報工学科。現在の GPA は 3.6/4.0、上位 10% です。
     </TimeLineElement>
     <TimeLineElement
       title="早稲田言語学院"
       subtitle="2022年4月 – 2023年3月"
     />
     <TimeLineElement
-      title="河南大学附属高級中学"
+      title="河南大学附属高級中学（高校）"
       subtitle="2017年9月 – 2020年6月"
     >
       中国 河南省 開封市。
     </TimeLineElement>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">卒業研究</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">卒業研究</h2>
 
   <div class="time-line-container mb-10">
     <TimeLineElement
       title="大規模マルチモーダルモデルにおける忘却の多言語一貫性"
       subtitle="現在の卒業研究"
     >
-      多言語大規模マルチモーダルモデルにおける unlearning に関する卒業研究に取り組んでいます。
-      特定の視覚情報またはアイデンティティ関連情報を忘却させた後、忘却挙動が言語間で一貫しているかに焦点を当てています。
-      本研究は、信頼できる AI、モデル挙動分析、言語横断的な頑健性に関連しています。
+      視覚言語モデル（VLM）に特定の人物の情報を忘れさせたあと、質問の言語を変えたり、同じ人物の別の写真を見せたりしても、その効果が続くかを評価しています。
     </TimeLineElement>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">職歴</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">職歴</h2>
 
   <div class="time-line-container mb-10">
     <TimeLineElement
       title="株式会社新領域理工塾"
       subtitle="2023年 – 2026年"
     >
-      アルバイト。
+      アルバイト
     </TimeLineElement>
     <TimeLineElement
       title="中国旅人教育集団株式会社"
       subtitle="2025年 – 現在"
     >
-      アルバイト。
+      アルバイト
     </TimeLineElement>
   </div>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">受賞・奨学金</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">受賞・奨学金</h2>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
     <li>2025年12月：統計検定 準1級 最優秀成績賞</li>
@@ -83,17 +79,15 @@ import TimeLineElement from "../../components/cv/TimeLine.astro";
   </ul>
 
   <section class="mb-10" id="courses">
-    <h2 class="text-3xl font-bold mb-5">学外での学習</h2>
-    <p class="leading-relaxed">2026年11月　東京大学大学院工学系研究科 松尾・岩澤研究室 主催公開講座「Physical AI 応用編1（2026 Summer）」修了</p>
-    <a class="link underline-offset-4" href="/ja/physical-ai/">最終課題の動画と実装 →</a>
+    <h2 class="text-2xl font-bold mb-4">学外での学習</h2>
+    <p class="leading-relaxed">2026年11月：松尾・岩澤研究室 公開講座「Physical AI 応用編1（2026 Summer）」修了。東京大学大学院工学系研究科の研究室が主催し、学外からも受講できる講座です。</p>
+    <a class="text-link" href="/ja/physical-ai/">最終課題の動画と実装 →</a>
   </section>
 
-  <div class="mb-5">
-    <h2 class="text-3xl w-full font-bold scroll-mt-20" id="certifications">資格・スコア</h2>
-  </div>
+  <h2 class="text-2xl font-bold mb-4 scroll-mt-20" id="certifications">資格・スコア</h2>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li>2026年10月　<a class="link underline-offset-4" href="https://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Certified Solutions Architect – Associate</a></li>
+    <li>2026年10月：<a class="text-link" href="https://aws.amazon.com/certification/certified-solutions-architect-associate/">AWS Certified Solutions Architect – Associate</a></li>
     <li>2026年3月：SAS Certified Specialist: Base Programming Using SAS 9.4</li>
     <li>2025年12月：統計検定 準1級、93/100</li>
     <li>2025年10月：統計検定 2級、77/100</li>
@@ -101,20 +95,16 @@ import TimeLineElement from "../../components/cv/TimeLine.astro";
     <li>2024年2月：JLPT N1、137/180</li>
   </ul>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">スキル</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">スキル</h2>
 
   <ul class="list-disc mx-6 mb-10 grid gap-2">
-    <li><strong>AI・機械学習：</strong>機械学習、モデル挙動分析、信頼できる AI、多言語 MLLM unlearning</li>
-    <li><strong>プログラミング：</strong>Python、R、C、LaTeX、SAS、HTML、SQL</li>
-    <li><strong>定量・技術：</strong>統計学、データ解析、統計モデリング、再現可能なレポート作成</li>
-    <li><strong>研究関心：</strong>AI、生物統計学、因果推論、リアルワールドデータ、臨床研究方法論</li>
+    <li><strong>プログラミング：</strong>Python、R、SQL、SAS、C、HTML、LaTeX</li>
+    <li><strong>機械学習：</strong>視覚言語モデルの評価、画像分類</li>
+    <li><strong>統計：</strong>生存時間解析、回帰分析、ベイズ推定、検定とサンプルサイズ設計</li>
+    <li><strong>関心のある分野：</strong>機械学習モデルの忘却、因果推論、リアルワールドデータの解析</li>
   </ul>
 
-  <div class="mb-5">
-    <div class="text-3xl w-full font-bold">言語</div>
-  </div>
+  <h2 class="text-2xl font-bold mb-4">言語</h2>
 
   <ul class="list-disc mx-6">
     <li>中国語：母語</li>

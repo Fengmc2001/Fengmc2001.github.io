@@ -20,9 +20,9 @@ interface Props {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title="笔记" sideBarActiveItemID="blog" showParticles={false}>
+<BaseLayout lang="zh" title="笔记" sideBarActiveItemID="blog" showParticles={false}>
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">笔记</div>
+    <h1 class="text-3xl w-full font-bold">笔记</h1>
   </div>
 
   {
@@ -32,7 +32,7 @@ const { page } = Astro.props;
         <p>当前没有可显示的笔记，请稍后再来查看。</p>
       </div>
     ) : (
-      <ul>
+      <div>
         {page.data.map((post) => (
           <>
             <HorizontalCard
@@ -47,7 +47,7 @@ const { page } = Astro.props;
             <div class="divider my-0" />
           </>
         ))}
-      </ul>
+      </div>
     )
   }
 

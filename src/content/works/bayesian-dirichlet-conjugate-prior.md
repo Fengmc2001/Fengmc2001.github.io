@@ -1,12 +1,12 @@
 ---
 title:
-  en: "Bayesian Inference: Dirichlet Conjugate Prior"
-  ja: "ベイズ推論の基礎：条件付き確率からディリクレ分布の自然共役性まで"
-  zh: "贝叶斯推断基础：从条件概率到狄利克雷分布的自然共轭性"
+  en: "From conditional probability to the Dirichlet prior"
+  ja: "条件付き確率からディリクレ分布まで"
+  zh: "从条件概率到狄利克雷先验"
 description:
-  en: "From conditional probability and Bayes' theorem through MLE for multinomial distributions, to the Dirichlet distribution as a natural conjugate prior."
-  ja: "条件付き確率とベイズの定理の基礎から出発し、多項分布の最尤推定、ディリクレ分布の自然共役事前分布としての導出までを扱うベイズ推論の入門的学習ノート。"
-  zh: "从条件概率与贝叶斯定理出发，涵盖多项分布的最大似然估计，以及狄利克雷分布作为自然共轭先验分布的推导。"
+  en: "Starts with a 2×2 table and Bayes' theorem, works through maximum likelihood for the multinomial, and derives why the Dirichlet is its conjugate prior."
+  ja: "2×2の表でベイズの定理を確かめ、多項分布の最尤推定を経て、ディリクレ分布が共役事前分布になることを導きます。"
+  zh: "从一张 2×2 表和贝叶斯定理讲起，再做多项分布的最大似然估计，最后推导狄利克雷分布为什么是它的共轭先验。"
 section: "research"
 badge: "Academic"
 heroImage: "/bayesian-dirichlet-conjugate-prior/dir.jpg"

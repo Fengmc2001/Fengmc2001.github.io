@@ -1,12 +1,12 @@
 ---
 title:
-  en: "Data Compression via Matrix Dimensionality Reduction"
-  ja: "行列の次元削減によるデータ圧縮と復元"
-  zh: "基于矩阵降维的数据压缩与复原"
+  en: "Compressing handwritten digits with matrices"
+  ja: "手書き数字の次元圧縮と復元"
+  zh: "用矩阵压缩手写数字，再还原"
 description:
-  en: "Compressing and reconstructing handwritten digit images using linear algebra."
-  ja: "線形代数の行列演算を用いた手書き数字画像データの次元削減および再構成。"
-  zh: "利用线性代数矩阵运算进行手写数字图像的数据压缩与复原。"
+  en: "Each 28×28 digit is projected to fewer dimensions and reconstructed, first with a linear map and then with a nonlinear step added."
+  ja: "28×28ピクセルの手書き数字を低次元に圧縮し、元の画像に戻します。線形の変換だけの場合と、非線形の処理を加えた場合を試しました。"
+  zh: "把 28×28 的手写数字压到更低的维度，再还原成图像。先只用线性变换，再加入非线性处理。"
 section: "writing"
 badge: "Academic"
 heroImage: "/matrix-dimensionality-reduction/hikaku1.jpg"

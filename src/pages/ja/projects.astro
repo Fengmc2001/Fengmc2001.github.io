@@ -2,35 +2,25 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectEntry from "../../components/ProjectEntry.astro";
 import { getCollection } from "astro:content";
-import { worksBySection, workSectionTitles, type WorkSection } from "../../lib/works";
+import { worksBySection, workSectionTitles } from "../../lib/works";
 
 const locale = "ja";
 const works = await getCollection("works");
-const sections: WorkSection[] = ["research", "writing"];
-const headingClass: Record<WorkSection, string> = {
-  research: "text-3xl w-full font-bold mb-5",
-  writing: "text-2xl w-full font-bold mb-4 mt-8",
-};
 ---
 
 <BaseLayout
   title="プロジェクト"
-  description="AI、生物統計学、因果推論、データサイエンスに関する研究関心と学習内容です。"
+  description="呉 子吟の研究と制作、授業の演習の一覧です。視覚言語モデルの忘却、ロボットアームのシミュレーション、手書き文字の組版、生存時間解析などがあります。"
   sideBarActiveItemID="projects"
   lang="ja"
   showParticles={false}
 >
-  {
-    sections.map((section) => (
-      <>
-        <div>
-          <h1 class={headingClass[section]}>{workSectionTitles[locale][section]}</h1>
-        </div>
-
-        {worksBySection(works, locale, section).map((work) =>
-          <ProjectEntry work={work} locale={locale} />
-        )}
-      </>
-    ))
-  }
+  <h1 class="text-3xl font-bold mb-3">{workSectionTitles[locale].research}</h1>
+  <section>
+    {worksBySection(works, locale, "research").map((work) => <ProjectEntry work={work} locale={locale} heading="h2" />)}
+  </section>
+  <h2 class="text-3xl font-bold mb-3 mt-14">{workSectionTitles[locale].writing}</h2>
+  <section>
+    {worksBySection(works, locale, "writing").map((work) => <ProjectEntry work={work} locale={locale} />)}
+  </section>
 </BaseLayout>

@@ -1,20 +1,12 @@
 ---
 title:
-  en: "Japan Statistical Society Certificate Pre-1 (Best Performance Award)"
-  ja: "統計検定 準1級 合格体験記（最優秀成績賞）"
-  zh: "日本统计检定 准1级 合格经验（最優秀成績賞）"
-summaryTitle:
-  en: "Statistical Certificate Pre-1: Best Performance Award"
-  ja: "統計検定 準1級：最優秀成績賞"
-  zh: "统计检定准1级：最優秀成績賞"
+  en: "Passing JSSC Grade Pre-1 (Best Performance Award)"
+  ja: "統計検定 準1級の合格体験記（最優秀成績賞）"
+  zh: "日本统计检定准 1 级备考记录（最优秀成绩奖）"
 description:
-  en: "Study notes from passing JSSC Pre-1 in one month: textbook focus, past-paper difficulty comparison, and a workflow tailored to information-engineering students."
-  ja: "情報工学系の学部生として 1 ヶ月で JSSC 準1級に合格した際の備考メモ：教材取捨、過去問難度の比較、復習リズム。"
-  zh: "情报工学本科背景下一个月备考准1级（CBT）的学习笔记：教材取舍、过去问难度对比、复习节奏与适用人群建议。"
-summary:
-  en: "Best Performance Award on JSSC Pre-1 — one-month preparation notes from an information-engineering undergraduate."
-  ja: "JSSC 準1級 最優秀成績賞 — 情報工学学部生による 1 ヶ月の備考メモ。"
-  zh: "统计检定准1级 最優秀成績賞 — 情报工学本科生一个月备考的实战笔记。"
+  en: "Notes from one month of preparation for this Japanese statistics exam: which books I used and how hard the past papers felt."
+  ja: "1か月の準備で使った教材と、過去問を解いて感じた難しさの違いを書きました。"
+  zh: "备考用了一个月。这里记录选了哪些教材，以及各年真题的难易差别。"
 section: "writing"
 badge: "JSSC"
 heroImage: "/jssc-pre1/score-report.jpg"

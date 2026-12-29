@@ -1,12 +1,12 @@
 ---
 title:
-  en: "Fitting a new soundtrack to a 52-second film"
-  ja: "52秒の短編に英語のせりふを合わせる"
-  zh: "给 52 秒的动画短片配上英文对白"
+  en: "Fitting English dialogue to a finished film"
+  ja: "52秒の短編アニメに英語の台詞を合わせる"
+  zh: "给剪好的短片配上英文对白"
 description:
-  en: "I kept the original cut and timed the English dub to the picture. Select a line to replay it with English or Japanese subtitles."
-  ja: "中国語で作った短編の映像はそのままに、英語の吹き替えを合わせました。字幕の行を選ぶと、そのせりふから再生できます。字幕は日本語と英語で切り替えられます。"
-  zh: "保留中文原版的镜头与节奏，重新安排英文对白的时长。可观看原片，或在日英字幕页点击台词回放。"
+  en: "The 52-second animation was cut for Mandarin. I timed the English lines without changing the picture. Click a line to jump to it."
+  ja: "中国語で仕上げた映像は変えずに、英語の吹き替えを付けました。台詞を選ぶと、その場面から再生します。"
+  zh: "这部 52 秒的动画先完成了中文版。英文配音时没有改动画面，只调整台词的时间。在日英字幕页点一句台词，就从那里开始播放。"
 section: research
 badge: "Python · WebVTT"
 heroImage: "/project-previews/film.jpg"
@@ -15,6 +15,6 @@ projectUrl:
   ja: "/ai-video-workflow/play.html"
   zh: "/ai-video-workflow/"
 pubDate: "2026-10-21"
-order: 9
+order: 10
 featured: true
 ---

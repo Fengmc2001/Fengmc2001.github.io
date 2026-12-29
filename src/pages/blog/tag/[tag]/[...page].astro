@@ -28,7 +28,7 @@ const params = Astro.params;
 
 <BaseLayout title={"Blog - " + params.tag} sideBarActiveItemID="blog">
   <div class="mb-5">
-    <div class="text-3xl w-full font-bold">Blog - {params.tag}</div>
+    <h1 class="text-3xl w-full font-bold">Notes: {params.tag}</h1>
   </div>
   {
     page.data.length === 0 ? (
@@ -37,7 +37,7 @@ const params = Astro.params;
         <p>There are no blog posts to show at the moment. Check back later!</p>
       </div>
     ) : (
-      <ul>
+      <div>
         {page.data.map((post) => (
           <>
             <HorizontalCard
@@ -52,7 +52,7 @@ const params = Astro.params;
             <div class="divider my-0" />
           </>
         ))}
-      </ul>
+      </div>
     )
   }
 

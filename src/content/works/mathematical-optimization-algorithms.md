@@ -1,12 +1,12 @@
 ---
 title:
-  en: "Mathematical Optimization: Taylor Expansion & Max-Plus"
-  ja: "数理最適化：テイラー展開とMax-Plus代数"
-  zh: "最优化基础：泰勒展开与Max-Plus代数"
+  en: "Taylor series and max-plus matrices in MATLAB"
+  ja: "テイラー展開の打ち切りと Max-Plus 代数"
+  zh: "用 MATLAB 试泰勒展开和 Max-Plus 代数"
 description:
-  en: "MATLAB implementation of Taylor series approximation and Max-Plus algebra matrix operations."
-  ja: "テイラー展開による正弦・逆正接関数の近似と、Max-Plus代数に基づく行列演算のMATLAB実装。"
-  zh: "MATLAB实现正弦与反正切函数的泰勒近似及Max-Plus代数矩阵运算。"
+  en: "How far does a truncated series follow sine and arctangent? The second half implements the max-plus matrix product."
+  ja: "sin と arctan のテイラー展開を途中で打ち切ると、どこまで元の曲線と重なるか。後半では Max-Plus 代数の行列積を実装しました。"
+  zh: "正弦和反正切的泰勒级数截断之后，能贴合原曲线到哪里？后半部分实现了 Max-Plus 代数的矩阵乘法。"
 section: "research"
 badge: "Academic"
 heroImage: "/mathematical-optimization-algorithms/taylor1.jpg"

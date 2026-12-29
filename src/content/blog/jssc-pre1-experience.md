@@ -1,9 +1,10 @@
 ---
-title: "日本统计检定 准1级 合格经验（最優秀成績賞）"
-description: "本科信息工学专业、零基础一个月备考日本统计检定准1级（CBT）的经验整理：教材取舍、过去问难度对比、复习节奏与适用人群建议。"
+title: "日本统计检定准 1 级备考经验（最优秀成绩奖）"
+description: "信息工程专业本科生用一个月备考日本统计检定准 1 级（CBT）的笔记：教材怎么取舍、历年真题难度如何、复习节奏怎么安排，以及适合哪些人参考。"
 pubDate: "2025-12-22"
 updatedDate: "2026-05-09"
 heroImage: "/jssc-pre1/score-report.jpg"
+locale: "zh"
 badge: "JSSC"
 tags: ["statistics", "exam-experience", "japan"]
 ---
