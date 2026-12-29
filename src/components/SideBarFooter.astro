@@ -1,10 +1,15 @@
+---
+const locale = Astro.url.pathname.match(/^\/(ja|zh)(?:\/|$)/)?.[1] ?? "en";
+const contactUrl = (locale === "en" ? "" : "/" + locale) + "/contact/";
+const contactLabel = locale === "ja" ? "連絡先" : locale === "zh" ? "联系" : "Contact";
+---
 <div
     class="block sticky pointer-events-none bottom-10 bg-base-200 justify-center h-12 [mask-image:linear-gradient(transparent,#000000)]"
 >
 </div>
 
 <div class="social-icons px-4 pb-5 pt-1 flex self-center justify-center sticky bottom-0 bg-base-200">
-    <a href="https://github.com/Fengmc2001" target="_blank" class="mx-3" aria-label="Github" title="Github">
+    <a href="https://github.com/Fengmc2001" target="_blank" class="mx-3" aria-label="GitHub" title="GitHub">
         <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -18,7 +23,7 @@
             ></path>
         </svg>
     </a>
-    <a href="mailto:4623044@ed.tus.ac.jp" target="_blank" class="mx-3" aria-label="Email" title="Email">
+    <a href={contactUrl} class="mx-3" aria-label={contactLabel} title={contactLabel}>
         <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"

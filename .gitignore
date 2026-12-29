@@ -23,3 +23,9 @@ pnpm-debug.log*
 .vscode/
 .edgeone
 ./package-lock.json
+
+# Local drafts and development copies stay outside the published site.
+/.claude/worktrees/
+/drafts/
+__pycache__/
+*.py[cod]
